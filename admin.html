@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP Responses — Ajai Kumar & Haripriya</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0718; color: #fff; font-family: Georgia, serif; min-height: 100vh; padding: 40px 20px; }
+  .header { text-align: center; margin-bottom: 40px; }
+  .header h1 { font-size: 2rem; font-weight: 300; color: #d4af37; margin-bottom: 6px; }
+  .header p { color: rgba(255,255,255,0.4); font-size: 0.85rem; letter-spacing: 0.1em; }
+  .stats { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+  .stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(212,175,55,0.2); border-radius: 16px; padding: 20px 28px; text-align: center; min-width: 120px; }
+  .stat .num { font-size: 2.2rem; font-weight: 300; color: #d4af37; }
+  .stat .label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .table-wrap { max-width: 900px; margin: 0 auto; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: rgba(212,175,55,0.1); color: #d4af37; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(212,175,55,0.2); }
+  td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.88rem; color: rgba(255,255,255,0.8); vertical-align: top; }
+  tr:hover td { background: rgba(255,255,255,0.03); }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; }
+  .badge-yes { background: rgba(15,157,88,0.2); color: #4eca85; border: 1px solid rgba(15,157,88,0.3); }
+  .badge-no { background: rgba(219,68,55,0.15); color: #f07a72; border: 1px solid rgba(219,68,55,0.25); }
+  .badge-team { background: rgba(212,175,55,0.1); color: #d4af37; border: 1px solid rgba(212,175,55,0.25); }
+  .empty { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.3); }
+  .empty svg { margin-bottom: 16px; opacity: 0.3; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(219,68,55,0.15); color: #f07a72; border: 1px solid rgba(219,68,55,0.3); border-radius: 8px; padding: 8px 16px; font-size: 0.78rem; cursor: pointer; font-family: Georgia, serif; transition: background 0.2s; }
+  .btn:hover { background: rgba(219,68,55,0.3); }
+  .actions { max-width: 900px; margin: 0 auto 20px; display: flex; justify-content: flex-end; }
+  .msg-cell { max-width: 280px; white-space: pre-wrap; word-break: break-word; color: rgba(255,255,255,0.6); font-style: italic; font-size: 0.82rem; }
+  .time-cell { color: rgba(255,255,255,0.35); font-size: 0.75rem; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>RSVP Responses</h1>
+  <p>Ajai Kumar &amp; Haripriya &nbsp;·&nbsp; 20 January 2027</p>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="table-wrap">
+  <div class="actions">
+    <button class="btn" onclick="clearData()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+      Clear All
+    </button>
+  </div>
+  <div id="content"></div>
+</div>
+
+<script>
+var KEY = 'rsvp_ak_haripriya';
+
+function fmt(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso);
+  return d.toLocaleDateString('en-IN', {day:'numeric',month:'short',year:'numeric'}) + ' ' +
+         d.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit'});
+}
+
+function teamLabel(t) {
+  var map = {groom:'Team Groom',bride:'Team Bride',both:'Both Teams',food:'Team Food','':'—'};
+  return map[t] || t;
+}
+
+function render() {
+  var data = JSON.parse(localStorage.getItem(KEY) || '[]');
+  var statsEl = document.getElementById('stats');
+  var contentEl = document.getElementById('content');
+
+  var total = data.length;
+  var coming = data.filter(function(r){return r.attending==='yes';}).length;
+  var notComing = data.filter(function(r){return r.attending==='no';}).length;
+  var groom = data.filter(function(r){return r.team==='groom';}).length;
+  var bride = data.filter(function(r){return r.team==='bride';}).length;
+
+  statsEl.innerHTML =
+    '<div class="stat"><div class="num">'+total+'</div><div class="label">Total RSVPs</div></div>' +
+    '<div class="stat"><div class="num" style="color:#4eca85">'+coming+'</div><div class="label">Attending</div></div>' +
+    '<div class="stat"><div class="num" style="color:#f07a72">'+notComing+'</div><div class="label">Not Attending</div></div>' +
+    '<div class="stat"><div class="num">'+groom+'</div><div class="label">Team Groom</div></div>' +
+    '<div class="stat"><div class="num">'+bride+'</div><div class="label">Team Bride</div></div>';
+
+  if (total === 0) {
+    contentEl.innerHTML = '<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p>No responses yet. Share your invitation link!</p></div>';
+    return;
+  }
+
+  var rows = data.map(function(r, i) {
+    var attendBadge = r.attending === 'yes'
+      ? '<span class="badge badge-yes">Attending</span>'
+      : r.attending === 'no'
+        ? '<span class="badge badge-no">Not Attending</span>'
+        : '—';
+    return '<tr>' +
+      '<td style="color:rgba(255,255,255,0.4);font-size:0.78rem;">'+(i+1)+'</td>' +
+      '<td style="font-weight:600;">'+(r.name||'—')+'</td>' +
+      '<td>'+attendBadge+'</td>' +
+      '<td><span class="badge badge-team">'+teamLabel(r.team)+'</span></td>' +
+      '<td class="msg-cell">'+(r.message ? r.message.replace(/</g,'&lt;') : '—')+'</td>' +
+      '<td class="time-cell">'+fmt(r.time)+'</td>' +
+      '</tr>';
+  }).join('');
+
+  contentEl.innerHTML = '<table>' +
+    '<thead><tr><th>#</th><th>Name</th><th>Attending</th><th>Team</th><th>Blessings</th><th>Submitted</th></tr></thead>' +
+    '<tbody>'+rows+'</tbody></table>';
+}
+
+function clearData() {
+  if (confirm('Delete all RSVP responses? This cannot be undone.')) {
+    localStorage.removeItem(KEY);
+    render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
