@@ -23,9 +23,9 @@
 @keyframes ringPulse { 0%,100%{transform:scale(1);opacity:0.6;} 50%{transform:scale(1.15);opacity:0.1;} }
 @keyframes shootingStar { 0%{opacity:0;transform:translateX(-40px) rotate(-10deg);} 15%{opacity:0.8;} 60%{opacity:0.4;} 100%{opacity:0;transform:translateX(200px) rotate(-10deg);} }
 </style>
-<div id="scratch-overlay" onclick="openInvitation()" style="position:fixed;inset:0;z-index:200;background:#0d0718;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;">
+<div id="scratch-overlay" onclick="openInvitation()" style="position:fixed;inset:0;z-index:200;background:#0d0718;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;min-height:100vh;min-height:100dvh;">
   <div id="sparkles" style="position:absolute;inset:0;pointer-events:none;"></div>
-  <video autoplay muted playsinline loop style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;">
+  <video autoplay muted playsinline loop style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.35;mix-blend-mode:screen;">
     <source src="__l5e/assets-v1/585f15cb-9422-47bd-a097-b70856de55b9/envelope-intro.mp4" type="video/mp4">
   </video>
     <!-- tap hint at bottom -->
