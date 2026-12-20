@@ -89,17 +89,17 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .e-front::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#efa3c1,#f8c9dc);clip-path:polygon(0 100%,50% 46%,100% 100%)}
 .e-flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:top;background:var(--grain),linear-gradient(#fbcfe0,#eea0bf);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform 1s cubic-bezier(.5,0,.2,1),z-index 0s .5s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.2))}
 .env.open .e-flap{transform:rotateX(180deg);z-index:1}
-.seal{position:absolute;left:50%;top:56%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:6;border:0;background:none;cursor:pointer;transition:opacity .5s 1.2s}
+.seal{position:absolute;left:50%;top:56%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:6;border:0;background:none;cursor:pointer;transition:opacity .5s 1.2s;filter:drop-shadow(0 6px 7px rgba(0,0,0,.4))}
 .seal .sh{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:1px;color:#ffe3ef;font-family:var(--script);font-weight:700;font-size:20px;
- background:radial-gradient(circle at 35% 28%,#ff86bd,#d4177f 58%,#7d0a47);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,255,255,.2),inset 0 0 0 9px rgba(120,5,60,.35);transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .8s}
+ background:radial-gradient(circle at 35% 28%,#ff86bd,#d4177f 58%,#7d0a47);box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),inset 0 0 0 9px rgba(120,5,60,.35);transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .8s}
 .seal .sh .lu{font-size:12px}
-.seal .l{clip-path:polygon(0 0,52% 0,46% 22%,54% 45%,47% 68%,53% 100%,0 100%)}
-.seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,47% 68%,54% 45%,46% 22%)}
+.seal .sl{clip-path:polygon(0 0,52% 0,46% 22%,54% 45%,47% 68%,53% 100%,0 100%)}
+.seal .sr{clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,47% 68%,54% 45%,46% 22%)}
 .seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,214,231,.85);animation:ring 1.9s infinite;pointer-events:none}
 @keyframes ring{to{transform:scale(1.55);opacity:0}}
 .env.open .seal::after{display:none}
-.env.open .seal .l{transform:translate(-46px,60px) rotate(-38deg);opacity:0}
-.env.open .seal .r{transform:translate(46px,70px) rotate(34deg);opacity:0}
+.env.open .seal .sl{transform:translate(-46px,60px) rotate(-38deg);opacity:0}
+.env.open .seal .sr{transform:translate(46px,70px) rotate(34deg);opacity:0}
 .tap{margin-top:34px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;color:var(--gold2);animation:pulse 1.8s infinite;transition:opacity .4s}
 @keyframes pulse{50%{opacity:.35}}
 .stage.go .tap,.stage.go .hello{opacity:0}
@@ -113,7 +113,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
       <div class="e-back"></div><div class="e-liner"></div>
       <div class="e-card"><small>TOGETHER WITH THEIR FAMILIES</small><b data-groom></b><i>&amp;</i><b data-bride></b><em data-shortdate></em></div>
       <div class="e-front"></div><div class="e-flap"></div>
-      <button class="seal" id="seal" aria-label="Break the seal and open the envelope"><span class="sh l">A<i data-ic="heart" class="fill"></i>H</span><span class="sh r">A<i data-ic="heart" class="fill"></i>H</span></button>
+      <button class="seal" id="seal" aria-label="Break the seal and open the envelope"><span class="sh sl">A<i data-ic="heart" class="fill"></i>H</span><span class="sh sr">A<i data-ic="heart" class="fill"></i>H</span></button>
     </div>
     <p class="tap">TAP THE SEAL TO OPEN</p>
   </div>
@@ -533,9 +533,9 @@ h2.title{font-family:var(--script);font-weight:700;color:var(--pink);font-size:c
 #rsvp{background:var(--white);padding-bottom:110px}
 form.rsvp{max-width:560px;margin:0 auto;padding:26px 16px;background:linear-gradient(180deg,#fff,var(--blush));border:1px solid #ffd0e2;border-radius:24px;box-shadow:0 24px 60px rgba(212,23,127,.15)}
 @media(min-width:641px){form.rsvp{padding:38px 30px}}
-label.l,.l{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--pink);margin:20px 0 9px;text-transform:uppercase;line-height:1.4}
-.l .lu{font-size:15px}
-form.rsvp .l:first-child{margin-top:0}
+label.fl,.fl{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--pink);margin:20px 0 9px;text-transform:uppercase;line-height:1.4}
+.fl .lu{font-size:15px}
+form.rsvp .fl:first-child{margin-top:0}
 input[type=text],input[type=email],input[type=password],input[type=number],textarea,select{width:100%;padding:12px 14px;border:1px solid #f3bcd3;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink);transition:.25s}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(212,23,127,.12)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -563,10 +563,10 @@ form.done .fields{display:none}form.done .thanks{display:block;animation:tick .8
     <div data-a="fade-up" data-d="200">
     <form id="form" class="rsvp" novalidate>
       <div class="fields">
-        <label class="l" for="name"><i data-ic="user-round"></i> Full name</label>
+        <label class="fl" for="name"><i data-ic="user-round"></i> Full name</label>
         <input type="text" id="name" placeholder="Enter your name" autocomplete="name" maxlength="120">
 
-        <div class="l"><i data-ic="users"></i> Honestly, which side are you on?</div>
+        <div class="fl"><i data-ic="users"></i> Honestly, which side are you on?</div>
         <div class="opts" role="radiogroup" aria-label="Which side are you on">
           <label class="opt"><input type="radio" name="side" value="groom"><span><i data-ic="user-plus"></i><b>Team Groom</b><small>The smart one</small></span></label>
           <label class="opt"><input type="radio" name="side" value="bride"><span><i data-ic="user-round"></i><b>Team Bride</b><small>The right one</small></span></label>
@@ -574,15 +574,15 @@ form.done .fields{display:none}form.done .thanks{display:block;animation:tick .8
           <label class="opt"><input type="radio" name="side" value="food"><span><i data-ic="coffee"></i><b>Team Food</b><small>The real reason</small></span></label>
         </div>
 
-        <div class="l"><i data-ic="calendar-check"></i> Will you grace us with your presence?</div>
+        <div class="fl"><i data-ic="calendar-check"></i> Will you grace us with your presence?</div>
         <div class="opts" role="radiogroup" aria-label="Attending">
           <label class="opt"><input type="radio" name="att" id="yes" value="yes"><span><i data-ic="circle-check"></i><b>Absolutely!</b><small>Wild horses won't stop me</small></span></label>
           <label class="opt"><input type="radio" name="att" id="no" value="no"><span><i data-ic="circle-x"></i><b>Sadly can't</b><small>I'll pray from afar</small></span></label>
         </div>
 
-        <label class="l" for="guests"><i data-ic="users"></i> Number of guests</label>
+        <label class="fl" for="guests"><i data-ic="users"></i> Number of guests</label>
         <input type="number" id="guests" min="1" max="20" value="1" inputmode="numeric">
-        <label class="l" for="msg"><i data-ic="heart-handshake"></i> A message for the couple</label>
+        <label class="fl" for="msg"><i data-ic="heart-handshake"></i> A message for the couple</label>
         <textarea id="msg" rows="3" maxlength="1000"></textarea>
         <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="err" id="err" role="alert"></p>
