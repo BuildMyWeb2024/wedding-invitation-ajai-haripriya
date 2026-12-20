@@ -1,6 +1,6 @@
 import base64, re, sys, os, json
 img_dir, audio, src, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-ICON_DIR = os.environ.get("LUCIDE_DIR", "/tmp/luc/node_modules/lucide-static/icons")
+ICON_DIR = os.environ.get("LUCIDE_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons"))
 html = open(src, encoding="utf-8").read()
 
 def sub(m):
