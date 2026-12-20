@@ -1,0 +1,26 @@
+-- Run this once in Supabase: SQL Editor -> New query -> paste -> Run.
+-- Then: Authentication -> Providers -> Email -> turn OFF "Allow new users to sign up",
+-- and create ONE admin user under Authentication -> Users (your email + a strong password).
+-- Finally put your Project URL and anon public key into CONFIG.supabase in index.html.
+
+create table if not exists public.rsvps (
+  id          uuid primary key default gen_random_uuid(),
+  name        text    not null check (char_length(name) between 1 and 120),
+  attending   boolean not null,
+  guests      int     not null default 1 check (guests between 0 and 20),
+  message     text    check (char_length(message) <= 1000),
+  created_at  timestamptz not null default now()
+);
+
+alter table public.rsvps enable row level security;
+
+-- Any guest (not signed in) may add a reply, but cannot read anyone's.
+create policy "guests can add rsvp" on public.rsvps
+  for insert to anon, authenticated with check (true);
+
+-- Only the signed-in admin can read and delete.
+create policy "admin can read rsvps" on public.rsvps
+  for select to authenticated using (true);
+
+create policy "admin can delete rsvps" on public.rsvps
+  for delete to authenticated using (true);
