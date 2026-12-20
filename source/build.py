@@ -5,8 +5,10 @@ html = open(src, encoding="utf-8").read()
 
 def sub(m):
     k = m.group(1)
-    data = base64.b64encode(open(os.path.join(img_dir, k + ".jpg"), "rb").read()).decode()
-    return "data:image/jpeg;base64," + data
+    jp = os.path.join(img_dir, k + ".jpg")
+    if os.path.exists(jp):
+        return "data:image/jpeg;base64," + base64.b64encode(open(jp, "rb").read()).decode()
+    return "data:image/webp;base64," + base64.b64encode(open(os.path.join(img_dir, k + ".webp"), "rb").read()).decode()
 html = re.sub(r"\{\{IMG:(\w+)\}\}", sub, html)
 html = html.replace("{{AUDIO}}", "data:audio/mpeg;base64," + base64.b64encode(open(audio, "rb").read()).decode())
 
