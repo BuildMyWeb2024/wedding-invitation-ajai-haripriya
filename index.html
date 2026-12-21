@@ -142,16 +142,17 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 /* readable gold for small labels on light backgrounds */
 .eyebrow,.tagline,.tagline .a,.cd-h,.cd small,.kicker,.trow .no,.cd-box small{color:#946a1c!important}
 /* invitation video */
-.vcardx{max-width:340px;margin:44px auto 0;text-align:center}
+.vcardx{max-width:420px;margin:40px auto 0;text-align:center}
 .vk{font-family:var(--sans);font-size:11px;letter-spacing:.28em;color:#946a1c;margin-bottom:12px}
+@media(max-width:380px){.vbtn{font-size:10.5px;letter-spacing:.04em;padding:14px 12px;white-space:nowrap}}
 .vposter{position:relative;display:block;width:100%;aspect-ratio:9/14;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.22),0 0 0 3px #fff,0 0 0 4px var(--gold)}
 .vposter img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .vposter:hover img{transform:scale(1.05)}
 .vplay{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--pink);box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:vpulse 1.8s infinite}
 .vplay svg{width:30px;height:30px;margin-left:4px;flex:none}
 @keyframes vpulse{70%{box-shadow:0 0 0 22px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
-.vt{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);margin:14px 0 12px}
-.vbtn{display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}.vbtn svg{width:15px;height:15px;flex:none}
+.vt{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);margin:0 0 14px}
+.vbtn{display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:12px;letter-spacing:.12em;padding:15px 22px}.vbtn svg{width:15px;height:15px;flex:none}
 #vid{position:fixed;inset:0;z-index:400;background:#000;display:grid;place-items:center}
 #vid[hidden]{display:none}
 #vid video{width:100%;height:100%;object-fit:contain;background:#000}
@@ -519,12 +520,8 @@ h2.title{font-family:var(--script);font-weight:700;color:var(--pink);font-size:c
         <div class="pw-w" data-a="fade-right" data-d="150"><div class="polaroid fx"><img data-from="temple" alt="" loading="lazy" style="object-position:50% 62%"></div></div></div>
     </div>
     <div class="vcardx" data-a="zoom-in">
-      <p class="vk">A MESSAGE FROM US</p>
-      <button class="vposter" id="vOpen" type="button" aria-label="Open and play our invitation video">
-        <img src="/video/poster.jpg" alt="" loading="lazy"><span class="vplay"><i data-ic="play" class="fill"></i></span>
-      </button>
-      <p class="vt">Our invitation, in our own words</p>
-      <button class="abtn vbtn" id="vOpen2" type="button"><i data-ic="play" class="fill"></i> OPEN &amp; PLAY VIDEO</button>
+      <p class="vt">Our story, told in our own words</p>
+      <button class="abtn vbtn" id="vOpen2" type="button"><i data-ic="play" class="fill"></i> VIEW OUR LOVE STORY AS A VIDEO</button>
     </div>
   </div>
 </section>
@@ -1162,7 +1159,7 @@ const Store = {
     if (box.requestFullscreen && !/iPhone|iPad/i.test(navigator.userAgent)) box.requestFullscreen().catch(() => {}); };
   const close = () => { v.pause(); box.hidden = true; document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (resume && wantMusic) bgm.play().catch(() => {}); };
-  $('#vOpen').onclick = open; $('#vOpen2').onclick = open; $('#vClose').onclick = close;
+  $('#vOpen2').onclick = open; $('#vClose').onclick = close;
   v.addEventListener('ended', close);
   addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !box.hidden) close(); });
