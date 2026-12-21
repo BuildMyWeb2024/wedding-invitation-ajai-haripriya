@@ -1,3 +1,5 @@
-/admin /index.html 200
-/blue /blue/index.html 200
-/blue/admin /blue/index.html 200
+/admin       /index.html        200
+/pink        /pink/index.html   200
+/pink/admin  /admin             302
+/blue        /                  302
+/blue/admin  /admin             302

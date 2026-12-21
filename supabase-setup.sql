@@ -35,3 +35,6 @@ create policy "admin can delete rsvps" on public.rsvps
 -- Change it with:  update public.wedding_admin_code set code_hash = encode(sha256(convert_to('NEWCODE','utf8')),'hex');
 -- Tables/functions: public.wedding_admin_code, public._wedding_code_ok(text), public.rsvps_list(text), public.rsvps_delete(text, uuid)
 -- (see the migration "wedding_quick_code_admin" in the project for the full definitions)
+
+-- Visitor tracking (already applied): rsvps.vid/guest columns, tables wedding_visitors and wedding_visit_log,
+-- functions wedding_track(...) (anon) and wedding_analytics(p_code) (code protected).

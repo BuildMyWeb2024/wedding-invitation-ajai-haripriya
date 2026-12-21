@@ -1,7 +1,11 @@
 {
   "rewrites": [
     { "source": "/admin", "destination": "/index.html" },
-    { "source": "/blue", "destination": "/blue/index.html" },
-    { "source": "/blue/admin", "destination": "/blue/index.html" }
+    { "source": "/pink", "destination": "/pink/index.html" }
+  ],
+  "redirects": [
+    { "source": "/pink/admin", "destination": "/admin", "permanent": false },
+    { "source": "/blue", "destination": "/", "permanent": false },
+    { "source": "/blue/admin", "destination": "/admin", "permanent": false }
   ]
 }

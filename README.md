@@ -27,3 +27,14 @@ The previous envelope intro is kept in `source/variants/intro-envelope.html`.
 4. Open `/admin` (or `#admin`) and sign in with the admin user.
 
 Without Supabase the site runs in demo mode (replies stay in the visitor's own browser).
+
+
+## Editions and routes (updated)
+- `/` is the main site (sky-blue edition). `/pink` is the pink edition. Old `/blue` redirects to `/`.
+- One shared admin at `/admin` (quick code login). `/pink/admin` redirects there.
+- Rebuild both with `sh source/build_all.sh`.
+
+## Visitor tracking
+- Counts total visits, unique visitors (random id in the browser), visits per day and hour, scroll depth, music played, and who opened but did not RSVP. No IP or location is stored.
+- Send guests a personal link `https://wedding-invitation-ajai-haripriya.vercel.app/?g=Name` (make one in Admin, Visitors tab) so their name shows.
+- Data lives in Supabase tables `wedding_visitors` and `wedding_visit_log`, read only through `wedding_analytics(code)`.
