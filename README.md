@@ -13,7 +13,12 @@ All names, dates, venue, pre-wedding photos and settings are in the `CONFIG` blo
 
 To change photos or music, edit files in `source/` and rebuild:
 
-    python3 source/build.py source/img source/music.mp3 source/index.src.html index.html
+    sh source/build_all.sh      # builds index.html (pink, main) and blue/index.html (sky blue, at /blue)
+
+## Two themes
+`/` is the pink edition, `/blue` is the sky-blue edition. Both are built from the same `source/index.src.html`
+(`source/make_blue.py` hue-shifts every pink colour to sky blue), so edit once and run `build_all.sh`.
+The previous envelope intro is kept in `source/variants/intro-envelope.html`.
 
 ## RSVP messages + admin
 1. Run `supabase-setup.sql` in your Supabase SQL Editor.

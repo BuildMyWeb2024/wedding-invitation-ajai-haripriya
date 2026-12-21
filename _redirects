@@ -1,1 +1,3 @@
 /admin /index.html 200
+/blue /blue/index.html 200
+/blue/admin /blue/index.html 200
