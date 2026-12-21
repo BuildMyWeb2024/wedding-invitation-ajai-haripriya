@@ -59,7 +59,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   <img data-k="groom" alt="Groom" src="{{IMG:groom}}">
   <img data-k="bride" alt="Bride" src="{{IMG:bride}}">
   <img data-k="shelf" alt="Cosy selfie with hearts" src="{{IMG:shelf}}">
-  <img data-k="couple_temple" alt="Together in front of the Srirangam temple tower" src="{{IMG:couple_temple}}">
   <img data-k="temple_street" alt="A quiet moment on the temple street" src="{{IMG:temple_street}}">
 </div>
 
@@ -140,9 +139,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .aur.a1{left:-45vmax;top:-35vmax;background:radial-gradient(circle,#d4177f,transparent 62%)}
 .aur.a2{right:-50vmax;bottom:-40vmax;background:radial-gradient(circle,#c9953b,transparent 62%);animation-delay:-6s;opacity:.34}
 @keyframes drift{to{transform:translate(9vmax,6vmax) scale(1.15)}}
+/* readable gold for small labels on light backgrounds */
+.eyebrow,.tagline,.tagline .a,.cd-h,.cd small,.kicker,.trow .no,.cd-box small{color:#946a1c!important}
+.stage{position:static}
+.hello{position:absolute;left:50%;top:calc(50% - min(43vw,190px)*.95 - 74px);transform:translateX(-50%);width:min(90vw,460px);margin:0!important;line-height:1.1;font-size:clamp(26px,8vw,44px)!important}
+.tap{position:absolute;left:0;right:0;top:calc(50% + min(43vw,190px)*.95 + 22px)}
+.gwrap{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
 .hello{background:linear-gradient(100deg,#c9953b 20%,#fff6d2 40%,#f6d58a 50%,#fff6d2 60%,#c9953b 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5));animation:shim 3.6s linear infinite,helloin 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes shim{to{background-position:-250% 0}}
-@keyframes helloin{from{opacity:0;transform:translateY(18px) scale(.92);letter-spacing:.2em}to{opacity:1;transform:none}}
+@keyframes helloin{from{opacity:0;margin-top:18px}to{opacity:1;margin-top:0}}
 .orb{position:absolute;left:-7%;top:-7%;width:114%;aspect-ratio:100/90;pointer-events:none;z-index:1}
 .orb i{position:absolute;left:0;top:0;width:var(--w,11px);height:calc(var(--w,11px)*.9);margin:-5px 0 0 -5px;background:linear-gradient(135deg,#fff8d6,#e0b04f);clip-path:url(#heartClip);filter:drop-shadow(0 0 5px rgba(246,213,138,.95));offset-rotate:0deg;animation:orbit 16s linear infinite,orbtw 1.8s ease-in-out infinite}
 @keyframes orbit{from{offset-distance:0%}to{offset-distance:100%}}
@@ -168,7 +173,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   <i class="aur a1"></i><i class="aur a2"></i><div class="flash" id="flash"></div>
   <div id="dust"></div>
   <div class="stage" id="stage">
-    <p class="hello">You are invited</p>
+    <p class="hello">We are happily inviting you for</p>
     <div class="gwrap" id="gwrap"><div class="orb" id="orb"></div><i class="rip"></i><i class="rip r2"></i><div class="sparks" id="sparks"></div>
       <div class="env" id="env">
       <div class="g-light"><b class="fl1"></b><b class="fl1 f2"></b><b class="fl1 f3"></b><b class="fl1 f4"></b><div style="margin-top:-6%;position:relative;z-index:2"><small>WELCOME</small><b>Wedding Invitation</b></div></div>
@@ -589,7 +594,7 @@ form.done .fields{display:none}form.done .thanks{display:block;animation:tick .8
 </style>
 <section class="sec" id="rsvp">
   <div class="wrap">
-    <div class="head" data-a="fade-up"><p class="kicker">KINDLY REPLY</p><h2 class="title">RSVP</h2><div class="orn"><i data-ic="heart" class="fill"></i></div></div>
+    <div class="head" data-a="fade-up"><p class="kicker">PLEASE LET US KNOW</p><h2 class="title">Will You Join Us?</h2><div class="orn"><i data-ic="heart" class="fill"></i></div></div>
     <div data-a="fade-up" data-d="200">
     <form id="form" class="rsvp" novalidate>
       <div class="fields">
@@ -613,7 +618,7 @@ form.done .fields{display:none}form.done .thanks{display:block;animation:tick .8
         <label class="fl" for="guests"><i data-ic="users"></i> Number of guests</label>
         <input type="number" id="guests" min="1" max="20" value="1" inputmode="numeric">
         <label class="fl" for="msg"><i data-ic="heart-handshake"></i> A message for the couple</label>
-        <textarea id="msg" rows="3" maxlength="1000"></textarea>
+        <textarea id="msg" rows="4" maxlength="1000" placeholder="Share a wish, a piece of advice for our life together, or a favourite memory of us. We will read every word and we are so excited to hear from you."></textarea>
         <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="err" id="err" role="alert"></p>
         <button class="send" type="submit" id="sendBtn"><i data-ic="send"></i> SEND RSVP</button>
@@ -768,6 +773,10 @@ body.ready #snd{display:grid;animation:pop .6s}
 <audio id="bgm" loop preload="auto" src="{{AUDIO}}"></audio>
 
 <script>
+try{history.scrollRestoration='manual'}catch(_){}
+if(!location.hash||location.hash.toLowerCase()!=='#admin'){history.replaceState(null,'',location.pathname+location.search)}
+addEventListener('pageshow',()=>scrollTo(0,0));scrollTo(0,0);
+
 /* ============================================================
    EDIT EVERYTHING HERE — names, dates, city, storage, admin
    ============================================================ */
@@ -1006,7 +1015,7 @@ function fxBind(el, tilt){
 $$('.fx').forEach(el => fxBind(el, el.id === 'pwSlot' || el.hasAttribute('data-tilt')));
 
 /* ---------- Moments of Love: coverflow carousel + showcase lightbox ---------- */
-const order = ['temple','couple_temple','tree','night','temple_street','plane','pink','gold','mall1','orange','stairs','wall','shelf'];
+const order = ['temple','tree','night','temple_street','plane','pink','gold','mall1','orange','stairs','wall','shelf'];
 const gallerySet = order.map(k => ({src: src(k), alt: bank[k].alt}));
 const cf = $('#cf'), dotsEl = $('#cfDots'), cfItems = [];
 let cfCur = 0, cfTimer = null, cfHold = null, cfMoved = false;
