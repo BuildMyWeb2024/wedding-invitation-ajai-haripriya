@@ -64,38 +64,35 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 <!-- ================= ENVELOPE INTRO ================= -->
 <style>
 #intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
- background:radial-gradient(circle at 50% 30%,#a3125f,#5e0a38 55%,#250316);transition:opacity .7s,transform .9s,visibility .7s}
+ background:radial-gradient(circle at 50% 30%,#a3125f,#5e0a38 55%,#250316);transition:opacity .6s,visibility .6s}
 #intro::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(236,209,153,.07) 0 6deg,transparent 6deg 18deg);animation:spin 90s linear infinite;pointer-events:none}
 #intro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 38%,rgba(20,0,12,.6));pointer-events:none}
-#intro.gone{opacity:0;transform:scale(1.18);visibility:hidden;pointer-events:none}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .dust{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 2px rgba(236,209,153,.8);animation:twinkle ease-in-out infinite;pointer-events:none}
 @keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.4)}50%{opacity:1;transform:translateY(-24px) scale(1)}}
-.stage{position:relative;z-index:2;text-align:center;perspective:1400px;width:100%}
-.hello{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(38px,11vw,62px);color:var(--gold2);margin-bottom:26px;text-shadow:0 4px 20px rgba(0,0,0,.4);transition:opacity .3s}
-.env{position:relative;width:min(84vw,440px);aspect-ratio:3/2;margin:0 auto;cursor:pointer;transform-style:preserve-3d;transition:transform .3s ease-out;animation:bob 3.8s ease-in-out infinite}
-.env.open{animation:none}
-@keyframes bob{50%{translate:0 -10px}}
-.e-back{position:absolute;inset:0;border-radius:8px;background:var(--grain),linear-gradient(160deg,#fff4e6,#f3d9bd);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 2px #d9b45f,0 0 0 1px rgba(255,255,255,.5) inset,0 0 60px rgba(236,209,153,.25)}
-.e-back::after{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 3.6s ease-in-out infinite}
-@keyframes sheen{55%,100%{transform:translateX(120%)}}
-.e-liner{position:absolute;left:3%;right:3%;top:3%;height:52%;border-radius:4px;clip-path:polygon(0 0,100% 0,50% 100%);
- background:repeating-radial-gradient(circle at 50% 0,#a80e62 0 5px,#8c0b52 5px 10px);opacity:0;transition:opacity .25s .2s;z-index:1}
-.env.open .e-liner{opacity:.95}
-.e-card{position:absolute;left:6%;right:6%;top:8%;height:84%;z-index:2;border-radius:6px;background:linear-gradient(#fffdfb,#fff1f6);border:1px solid #e9c987;display:grid;place-content:center;text-align:center;transition:transform .7s .3s cubic-bezier(.2,.8,.2,1),box-shadow .7s;box-shadow:0 0 0 rgba(0,0,0,0)}
-.e-card::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold2);border-radius:4px}
-.e-card small{font-family:var(--sc);letter-spacing:.3em;font-size:clamp(8px,2.3vw,12px);color:var(--gold);font-weight:600}
-.e-card b{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(30px,9vw,50px);color:#a80e62;line-height:1.15;display:block}
-.e-card i{font-style:normal;font-size:16px;color:var(--pink);display:block;line-height:1.4}
-.e-card .lu{font-size:15px}
-.env.open .e-card{transform:translateY(-62%)}
-.env.zoom .e-card{transform:translateY(-48%) scale(var(--zs,1.32));z-index:9;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(236,209,153,.6);transition:transform .55s cubic-bezier(.3,.8,.2,1),box-shadow .55s}
-.e-front{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:8px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background:var(--grain),linear-gradient(135deg,#fde9d4,#f2d0ae)}
-.e-front::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#ecc9a3,#f8e2c8);clip-path:polygon(0 100%,50% 46%,100% 100%)}
-.e-front::before{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9953b' stroke-width='1.4' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 100L50 46L100 100'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 0L50 56L100 0'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
-.e-flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:top;background:linear-gradient(#d9b45f,#c9953b);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s cubic-bezier(.5,0,.2,1),z-index 0s .3s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
-.e-flap::after{content:"";position:absolute;inset:0;clip-path:polygon(1.4% 0,98.6% 0,50% 96%);background:var(--grain),linear-gradient(#fff0de,#f5d4b0)}
-.env.open .e-flap{transform:rotateX(180deg);z-index:1}
-.seal{position:absolute;left:50%;top:56%;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:6;border:0;background:none;cursor:pointer;transition:opacity .3s .5s;filter:drop-shadow(0 6px 7px rgba(0,0,0,.45))}
+.stage{position:relative;z-index:2;text-align:center;width:100%}
+.hello{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(38px,11vw,62px);color:var(--gold2);margin-bottom:22px;text-shadow:0 4px 20px rgba(0,0,0,.4);transition:opacity .3s}
+.gwrap{width:min(78vw,340px);margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(236,209,153,.25))}
+.env{position:relative;width:100%;aspect-ratio:3/4;cursor:pointer;perspective:1100px;transition:transform .3s ease-out,opacity .7s ease-in;
+ clip-path:inset(0 round 999px 999px 6px 6px);background:#1a0210}
+.env:not(.open){animation:bob 3.8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.g-light{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 50%,#fff6dc,#f6d58a 38%,#c9953b 75%,#7a4d12)}
+.g-light b{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(34px,10vw,52px);color:#7d0a47;line-height:1.1}
+.g-light small{font-family:var(--sc);letter-spacing:.3em;font-size:11px;color:#7d0a47;font-weight:600;display:block;margin-bottom:6px}
+.g-door{position:absolute;top:0;bottom:0;width:50.4%;background:var(--grain),linear-gradient(135deg,#8e1252,#4a0630 70%);transition:transform 1s cubic-bezier(.6,0,.25,1);backface-visibility:hidden;overflow:hidden}
+.g-door.l{left:0;transform-origin:0 50%;border-right:1px solid #d9b45f;box-shadow:inset -10px 0 24px rgba(0,0,0,.35)}
+.g-door.r{right:0;transform-origin:100% 50%;border-left:1px solid #d9b45f;box-shadow:inset 10px 0 24px rgba(0,0,0,.35)}
+.g-door::before{content:"";position:absolute;left:11%;right:11%;top:12%;bottom:8%;border:2px solid #d9b45f;border-radius:999px 999px 4px 4px;box-shadow:inset 0 0 0 5px rgba(217,180,95,.15);background:repeating-linear-gradient(90deg,transparent 0 11px,rgba(236,209,153,.09) 11px 12px)}
+.g-door::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:
+ radial-gradient(circle,#f3d58a 0 2.6px,transparent 3px) 0 0/22% 9.5% repeat-y,linear-gradient(transparent 55%,rgba(0,0,0,.25));opacity:.0}
+.g-door i{position:absolute;top:56%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe7ae,#b8862f);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.g-door.l i{right:10px}.g-door.r i{left:10px}
+.g-door u{position:absolute;left:50%;top:6%;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe7ae,#b8862f)}
+.env.open .g-door.l{transform:rotateY(-112deg)}
+.env.open .g-door.r{transform:rotateY(112deg)}
+.env.zoom{transform:scale(2.1);opacity:0}
+.seal{position:absolute;left:50%;top:56%;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:6;border:0;background:none;cursor:pointer;transition:opacity .3s .4s;filter:drop-shadow(0 6px 7px rgba(0,0,0,.5))}
 .seal .sh{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:1px;color:#6b0d3f;font-family:var(--sc);font-weight:700;font-size:15px;letter-spacing:.02em;
  background:radial-gradient(circle at 35% 28%,#fbe7ae,#d9a94a 58%,#8a5f17);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),inset 0 0 0 7px rgba(110,70,10,.28);transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s}
 .seal .sh .lu{font-size:9px;color:#a80e62}
@@ -104,25 +101,23 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(236,209,153,.9);animation:ring 1.9s infinite;pointer-events:none}
 @keyframes ring{to{transform:scale(1.55);opacity:0}}
 .env.open .seal::after{display:none}
-.env.open .seal .sl{transform:translate(-46px,60px) rotate(-38deg);opacity:0}
-.env.open .seal .sr{transform:translate(46px,70px) rotate(34deg);opacity:0}
-.tap{margin-top:34px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;color:var(--gold2);animation:pulse 1.8s infinite;transition:opacity .3s}
+.env.open .seal .sl{transform:translate(-30px,20px) rotate(-30deg);opacity:0}
+.env.open .seal .sr{transform:translate(30px,20px) rotate(30deg);opacity:0}
+.tap{margin-top:30px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;color:var(--gold2);animation:pulse 1.8s infinite;transition:opacity .3s}
 @keyframes pulse{50%{opacity:.35}}
 .stage.go .tap,.stage.go .hello{opacity:0}
-@media(max-width:560px){.env{--zs:1.1}}
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <div id="intro" role="dialog" aria-label="Open the invitation">
   <div id="dust"></div>
   <div class="stage" id="stage">
     <p class="hello">You are invited</p>
-    <div class="env" id="env">
-      <div class="e-back"></div><div class="e-liner"></div>
-      <div class="e-card"><small>WITH LOVE &amp; BLESSINGS</small><b>Wedding Invitation</b><i><i data-ic="heart" class="fill"></i></i></div>
-      <div class="e-front"></div><div class="e-flap"></div>
-      <button class="seal" id="seal" aria-label="Break the seal and open the envelope"><span class="sh sl">AK<i data-ic="heart" class="fill"></i>HP</span><span class="sh sr">AK<i data-ic="heart" class="fill"></i>HP</span></button>
-    </div>
-    <p class="tap">TAP THE SEAL TO OPEN</p>
+    <div class="gwrap"><div class="env" id="env">
+      <div class="g-light"><div><small>WELCOME</small><b>Wedding Invitation</b></div></div>
+      <div class="g-door l"><u></u><i></i></div><div class="g-door r"><u></u><i></i></div>
+      <button class="seal" id="seal" aria-label="Open the doors"><span class="sh sl">AK<i data-ic="heart" class="fill"></i>HP</span><span class="sh sr">AK<i data-ic="heart" class="fill"></i>HP</span></button>
+    </div></div>
+    <p class="tap">TAP TO OPEN THE DOORS</p>
   </div>
 </div>
 
@@ -177,13 +172,15 @@ body.ready #menuBtn{transform:none}
 .hero .o2{width:820px;height:820px;bottom:-420px;right:-300px;animation-direction:reverse;border-style:dashed}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-txt{position:relative;z-index:2;max-width:560px;width:100%;min-width:0}
-.monogram{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font-family:'Cinzel',var(--serif);font-weight:700;letter-spacing:.02em;font-size:17px;white-space:nowrap;color:var(--gold);position:relative;background:rgba(255,255,255,.6)}
-.monogram::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px dashed rgba(196,154,74,.6);animation:spin 30s linear infinite}
+.monogram{width:132px;height:120px;margin:0 auto 8px;display:grid;place-items:center;position:relative;font-family:'Cinzel',var(--serif);font-weight:700;letter-spacing:.02em;font-size:17px;color:#fff;white-space:nowrap;padding-bottom:10px;
+ filter:drop-shadow(0 8px 14px rgba(168,14,98,.3));animation:hb 2.4s ease-in-out infinite}
+.monogram::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2589f'/%3E%3Cstop offset='1' stop-color='%23a80e62'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 86C20 62 3 44 3 26 3 13 13 4 26 4c10 0 19 6 24 15C55 10 64 4 74 4c13 0 23 9 23 22 0 18-17 36-47 60z' fill='url(%23g)' stroke='%23ecd199' stroke-width='2.4'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .eyebrow{font-family:var(--sc);letter-spacing:.24em;font-size:12px;color:var(--gold);font-weight:600}
 .rule{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:4px 0 2px;font-size:13px}
 .rule::before,.rule::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
 .rule::after{transform:scaleX(-1)}
-@media(min-width:821px){.monogram{width:112px;height:112px;font-size:21px}.eyebrow{font-size:14px}}
+@media(min-width:821px){.monogram{width:150px;height:136px;font-size:20px}.eyebrow{font-size:14px}}
 .fl-c{position:absolute;width:190px;height:190px;pointer-events:none;z-index:1}
 .fl-c.tl{top:0;left:0}.fl-c.tr{top:0;right:0;transform:scaleX(-1)}.fl-c.bl{bottom:0;left:0;transform:scaleY(-1)}.fl-c.br{bottom:0;right:0;transform:scale(-1,-1)}
 .fl-c svg{position:absolute;display:block;filter:drop-shadow(0 4px 6px rgba(168,14,98,.18))}
@@ -193,7 +190,7 @@ body.ready #menuBtn{transform:none}
 .inv-card{position:relative;z-index:2;max-width:560px;width:100%}
 .ganesh{font-family:var(--serif);font-size:15px;color:#7d4b4b;letter-spacing:.04em;margin-bottom:22px}
 .cordial{font-size:clamp(16px,4.4vw,22px);color:#5d3a3a;line-height:1.6;max-width:440px;margin:0 auto 28px}
-.names{font-family:'Great Vibes',var(--script);font-weight:400;color:#a80e62;font-size:clamp(46px,13vw,104px);line-height:1.1;margin:6px 0 8px;overflow-wrap:anywhere}
+.names{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;color:#a80e62;font-size:clamp(38px,10.6vw,88px);line-height:1.18;margin:6px 0 8px;overflow-wrap:anywhere}
 .names .row{display:block;white-space:nowrap}
 .names .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(-6deg) scale(.8);filter:blur(6px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1),filter .9s}
 .names.in .ch{opacity:1;transform:none;filter:none}
@@ -558,19 +555,18 @@ form.done .fields{display:none}form.done .thanks{display:block;animation:tick .8
 .foot>*:not(.fl-c){position:relative;z-index:2}
 .foot .fm{width:96px;height:96px;margin:0 auto 20px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;font-family:'Cinzel',var(--serif);font-weight:700;font-size:17px;letter-spacing:.02em;white-space:nowrap;color:var(--gold2);position:relative;background:rgba(255,255,255,.06)}
 .foot .fm::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(236,209,153,.6);animation:spin 30s linear infinite}
+.foot{padding-top:84px!important}
 .foot .fq{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(30px,8.2vw,46px);line-height:1.3;max-width:560px;margin:0 auto;color:#fff3f8;text-shadow:0 3px 14px rgba(0,0,0,.35)}
 .foot .fs{font-style:italic;font-size:clamp(15px,4vw,18px);line-height:1.6;max-width:430px;margin:14px auto 0;color:#ffd3e6}
 .foot .fh{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold2);margin:26px 0 20px}
 .foot .fh::before,.foot .fh::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold2))}.foot .fh::after{transform:scaleX(-1)}
 .foot .fh .lu{color:#ff8fc0;font-size:16px}
-.foot .fn{font-family:'Cinzel',var(--serif);font-weight:700;letter-spacing:.14em;font-size:clamp(15px,4.4vw,21px);color:var(--gold2)}
+.foot .fn{font-family:'Cinzel',var(--serif);font-weight:700;letter-spacing:.06em;font-size:clamp(11.5px,3.6vw,21px);color:var(--gold2);white-space:nowrap}
 .foot .fd{font-family:var(--sc);letter-spacing:.34em;color:#ffc7df;font-size:12.5px;margin-top:8px;font-weight:600}
 .foot hr{border:0;height:1px;width:min(70%,260px);margin:30px auto 18px;background:linear-gradient(90deg,transparent,rgba(236,209,153,.8),transparent)}
 .foot .dev{font-family:var(--sc);font-weight:600;font-size:12px;letter-spacing:.3em;color:#ffc7df;text-transform:uppercase}
 </style>
 <footer class="foot" id="foot">
-  <div class="fl-c tl"></div><div class="fl-c tr"></div>
-  <div class="fm">AK | HP</div>
   <p class="fq">Two hearts, one beautiful beginning</p>
   <p class="fs">Thank you for being part of our story. Your presence and blessings make our forever complete.</p>
   <div class="fh"><i data-ic="heart" class="fill"></i></div>
@@ -776,8 +772,8 @@ safe(() => addEventListener('pointermove', e => { if (opened || e.pointerType ==
 function openEnv(){
   if (opened) return; opened = true; env.style.transform = ''; stage.classList.add('go'); startMusic();
   env.classList.add('open');
-  setTimeout(() => { env.classList.add('zoom'); burst(60); }, 650);
-  setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); document.body.classList.add('ready'); startReveals(); syncSnd(); burst(90); }, 1350);
+  setTimeout(() => { env.classList.add('zoom'); burst(60); }, 800);
+  setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); document.body.classList.add('ready'); startReveals(); syncSnd(); burst(90); }, 1500);
 }
 env.addEventListener('click', openEnv);
 addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ') && !document.body.classList.contains('is-admin')) { e.preventDefault(); openEnv(); } });
