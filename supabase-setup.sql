@@ -29,3 +29,9 @@ create policy "admin can delete rsvps" on public.rsvps
 -- NOTE: the live project uses an admin allow-list instead of "any signed-in user" (the project is shared with another app):
 --   table public.wedding_admins(email) + function public.is_wedding_admin(); only listed emails can read/delete RSVPs.
 --   The rsvps table also has a `side` column (groom/bride/both/food).
+
+-- ---- Quick-code admin (replaces the email login) ----
+-- The code is checked inside the database; only its SHA-256 hash is stored and it never appears in the website source.
+-- Change it with:  update public.wedding_admin_code set code_hash = encode(sha256(convert_to('NEWCODE','utf8')),'hex');
+-- Tables/functions: public.wedding_admin_code, public._wedding_code_ok(text), public.rsvps_list(text), public.rsvps_delete(text, uuid)
+-- (see the migration "wedding_quick_code_admin" in the project for the full definitions)

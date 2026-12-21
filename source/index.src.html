@@ -117,10 +117,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .sparks{position:absolute;inset:-12%;pointer-events:none}
 .spk{position:absolute;width:var(--s,12px);height:var(--s,12px);background:#fff3c4;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #f6d58a);opacity:0;animation:spk 2.6s ease-in-out infinite}
 @keyframes spk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
-.g-crown{position:absolute;left:50%;top:-9%;width:26%;margin-left:-13%;z-index:8;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));animation:sway2 4s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes sway2{50%{transform:rotate(4deg) scale(1.04)}}
-.gwrap.opened .g-crown{transition:opacity .4s;opacity:0}
-.g-door::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='28' viewBox='0 0 100 90'%3E%3Cpath d='M50 86C20 62 3 44 3 26 3 13 13 4 26 4c10 0 19 6 24 15C55 10 64 4 74 4c13 0 23 9 23 22 0 18-17 36-47 60z' fill='none' stroke='%23e2bd6a' stroke-opacity='.28' stroke-width='5'/%3E%3C/svg%3E") 0 0/30px 28px,repeating-linear-gradient(90deg,transparent 0 13px,rgba(236,209,153,.06) 13px 14px)!important}
+.gwrap.opened .g-door::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='28' viewBox='0 0 100 90'%3E%3Cpath d='M50 86C20 62 3 44 3 26 3 13 13 4 26 4c10 0 19 6 24 15C55 10 64 4 74 4c13 0 23 9 23 22 0 18-17 36-47 60z' fill='none' stroke='%23e2bd6a' stroke-opacity='.28' stroke-width='5'/%3E%3C/svg%3E") 0 0/30px 28px,repeating-linear-gradient(90deg,transparent 0 13px,rgba(236,209,153,.06) 13px 14px)!important}
 .g-door{z-index:3;background:var(--grain),radial-gradient(ellipse at 50% 35%,#b01768,#5a0839 62%,#2e041d)}
 .env::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,245,200,.42) 50%,transparent 62%);transform:translateX(-130%);animation:sheen2 3.4s ease-in-out infinite}
 @keyframes sheen2{60%,100%{transform:translateX(130%)}}
@@ -142,7 +140,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   <div class="stage" id="stage">
     <p class="hello">You are invited</p>
     <div class="gwrap" id="gwrap"><i class="rip"></i><i class="rip r2"></i><div class="sparks" id="sparks"></div>
-      <svg class="g-crown" viewBox="-60 -60 120 120" aria-hidden="true"><g class="lf"><path d="M-8 6C-30 8 -46 -4 -50 -20 -30 -22 -12 -12 -8 6Z" fill="#7aa35a"/><path d="M8 6C30 8 46 -4 50 -20 30 -22 12 -12 8 6Z" fill="#7aa35a"/></g><use href="#flw" x="-26" y="-34" width="52" height="52" style="color:#ff7eb3"/><circle cx="0" cy="-8" r="5" fill="#f6d58a"/></svg>
       <div class="env" id="env">
       <div class="g-light"><b class="fl1"></b><b class="fl1 f2"></b><b class="fl1 f3"></b><b class="fl1 f4"></b><div style="margin-top:-6%;position:relative;z-index:2"><small>WELCOME</small><b>Wedding Invitation</b></div></div>
       <div class="g-door l"><i></i></div><div class="g-door r"><i></i></div>
@@ -204,7 +201,7 @@ body.ready #menuBtn{transform:none}
 .hero .o2{width:820px;height:820px;bottom:-420px;right:-300px;animation-direction:reverse;border-style:dashed}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-txt{position:relative;z-index:2;max-width:560px;width:100%;min-width:0}
-.monogram{width:132px;height:120px;margin:0 auto 8px;display:grid;place-items:center;position:relative;font-family:'Alex Brush','Great Vibes',cursive;font-weight:400;letter-spacing:.03em;font-size:32px;line-height:1;text-shadow:0 2px 6px rgba(90,0,50,.45);color:#fff;white-space:nowrap;padding-bottom:12px;
+.monogram{width:150px;height:136px;margin:0 auto 8px;display:grid;place-items:center;position:relative;font-family:'Alex Brush','Great Vibes',cursive;font-weight:400;letter-spacing:.03em;font-size:20px;line-height:1;text-shadow:0 2px 6px rgba(90,0,50,.45);color:#fff;white-space:nowrap;padding:0 0 16px;text-indent:0;
  filter:drop-shadow(0 8px 14px rgba(168,14,98,.3));animation:hb 2.4s ease-in-out infinite}
 .monogram::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2589f'/%3E%3Cstop offset='1' stop-color='%23a80e62'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 86C20 62 3 44 3 26 3 13 13 4 26 4c10 0 19 6 24 15C55 10 64 4 74 4c13 0 23 9 23 22 0 18-17 36-47 60z' fill='url(%23g)' stroke='%23ecd199' stroke-width='2.4'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 @keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
@@ -212,7 +209,7 @@ body.ready #menuBtn{transform:none}
 .rule{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:4px 0 2px;font-size:13px}
 .rule::before,.rule::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
 .rule::after{transform:scaleX(-1)}
-@media(min-width:821px){.monogram{width:150px;height:136px;font-size:42px}.eyebrow{font-size:14px}}
+@media(min-width:821px){.monogram{width:170px;height:154px;font-size:23px}.eyebrow{font-size:14px}}
 .fl-c{position:absolute;width:190px;height:190px;pointer-events:none;z-index:1}
 .fl-c.tl{top:0;left:0}.fl-c.tr{top:0;right:0;transform:scaleX(-1)}.fl-c.bl{bottom:0;left:0;transform:scaleY(-1)}.fl-c.br{bottom:0;right:0;transform:scale(-1,-1)}
 .fl-c svg{position:absolute;display:block;filter:drop-shadow(0 4px 6px rgba(168,14,98,.18))}
@@ -222,7 +219,7 @@ body.ready #menuBtn{transform:none}
 .inv-card{position:relative;z-index:2;max-width:560px;width:100%}
 .ganesh{font-family:var(--serif);font-size:15px;color:#7d4b4b;letter-spacing:.04em;margin-bottom:22px}
 .cordial{font-size:clamp(16px,4.4vw,22px);color:#5d3a3a;line-height:1.6;max-width:440px;margin:0 auto 28px}
-.names{font-family:'Alex Brush','Great Vibes',cursive;font-weight:400;color:#c4147b;font-size:clamp(54px,15.5vw,110px);line-height:1.1;margin:6px 0 8px;overflow-wrap:anywhere}
+.names{font-family:'Alex Brush','Great Vibes',cursive;font-weight:400;color:#c4147b;font-size:clamp(32px,10.2vw,68px);line-height:1.15;margin:6px 0 8px;max-width:100%}
 .names .row{display:block;white-space:nowrap}
 .names .ch{display:inline-block;opacity:0;transform:translateY(40px) rotate(-6deg) scale(.8);filter:blur(6px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1),filter .9s}
 .names.in .ch{opacity:1;transform:none;filter:none}
@@ -651,10 +648,9 @@ body.is-admin #site,body.is-admin #fx,body.is-admin #snd,body.is-admin #menuBtn,
     <div id="adLogin" class="card login">
       <p id="adLoginHint" style="color:var(--muted)"></p>
       <form id="adForm" novalidate>
-        <div id="adEmailRow"><label for="adEmail">ADMIN EMAIL</label><input type="email" id="adEmail" autocomplete="username"></div>
-        <label for="adPass" id="adPassLbl">PASSWORD</label><input type="password" id="adPass" autocomplete="current-password">
+        <label for="adPass" id="adPassLbl">QUICK CODE</label><input type="password" id="adPass" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <p class="err" id="adErr" role="alert"></p>
-        <button class="abtn" type="submit" style="margin-top:12px">SIGN IN</button>
+        <button class="abtn" type="submit" style="margin-top:12px">OPEN</button>
       </form>
     </div>
     <div id="adBoard" hidden>
@@ -716,7 +712,7 @@ const CONFIG = {
   /* RSVP storage. Leave empty = messages are kept only in this browser (demo).
      Fill both to save every guest's RSVP in your Supabase project (see supabase-setup.sql). */
   supabase: { url: "https://zluznpzouthdpvhvfyla.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsdXpucHpvdXRoZHB2aHZmeWxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MDQ3OTEsImV4cCI6MjA5OTA4MDc5MX0.4FqC1C2QnXn-NrL_YC5WSb9NYmm_35kKfc2t2ygqHbw" },
-  adminPass: "AKHP@Jan2027#Gate"      // used ONLY when Supabase is not configured (local demo mode)
+  adminPass: "AKHP2101"      // local demo mode only; with Supabase the code is checked inside the database (see supabase-setup.sql)
 };
 
 /* ---------- Lucide icons (inlined at build time) ----------
@@ -765,6 +761,13 @@ addEventListener('resize', () => { if (innerWidth > 900) setDrawer(false); });
   rows.forEach(([t,c], r) => { const row = document.createElement('span'); row.className = c; row.setAttribute('aria-hidden','true'); const rt = document.createElement('span'); rt.className = 'rt';
     [...t].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch === ' ' ? '\u00a0' : ch; s.style.transitionDelay = (r*0.45 + i*0.06) + 's'; rt.appendChild(s); }); row.appendChild(rt); h.appendChild(row); });
   h.setAttribute('aria-label', `${CONFIG.groom} weds ${CONFIG.bride}`);
+  // shrink the names if a row is wider than the space available (any font, any screen)
+  function fit(){
+    h.style.fontSize = ''; const avail = h.parentElement.clientWidth; if (!avail) return;
+    let need = 0; h.querySelectorAll('.rt').forEach(r => { need = Math.max(need, r.getBoundingClientRect().width); });
+    if (need > avail) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * avail / need * .96) + 'px';
+  }
+  fit(); addEventListener('resize', fit); addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
 /* ---------- Corner flowers (hero + footer) ---------- */
@@ -997,21 +1000,18 @@ const Store = {
       return {ok: true, where: 'cloud'};
     } catch(e){ this.localAdd({...rec, id: 'l' + Date.now(), created_at: new Date().toISOString(), unsent: true}); return {ok: false, where: 'local'}; }
   },
-  token: () => safe(() => sessionStorage.getItem('adtok'), null),
-  async login(email, pass){
-    const res = await fetch(`${SB.url}/auth/v1/token?grant_type=password`, {method: 'POST', headers: {apikey: SB.anonKey, 'Content-Type': 'application/json'}, body: JSON.stringify({email, password: pass})});
-    const j = await res.json(); if (!res.ok || !j.access_token) throw new Error(j.error_description || j.msg || 'Sign-in failed');
-    safe(() => sessionStorage.setItem('adtok', j.access_token)); return j.access_token;
-  },
-  async list(){
+  token: () => safe(() => sessionStorage.getItem('adcode'), null),
+  rpc(fn, body){ return fetch(`${SB.url}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: SB.anonKey, Authorization: 'Bearer ' + SB.anonKey, 'Content-Type': 'application/json'}, body: JSON.stringify(body)}); },
+  async list(code){
     if (!cloud) return this.localAll().slice().reverse();
-    const res = await fetch(`${SB.url}/rest/v1/rsvps?select=*&order=created_at.desc`, {headers: {apikey: SB.anonKey, Authorization: 'Bearer ' + this.token()}});
-    if (res.status === 401 || res.status === 403){ safe(() => sessionStorage.removeItem('adtok')); throw new Error('auth'); }
-    if (!res.ok) throw new Error('Could not load messages'); return res.json();
+    const res = await this.rpc('rsvps_list', {p_code: code || this.token()});
+    if (res.status === 400 || res.status === 401 || res.status === 403){ safe(() => sessionStorage.removeItem('adcode')); throw new Error('auth'); }
+    if (!res.ok) throw new Error('Could not load messages');
+    return res.json();
   },
   async remove(id){
     if (!cloud){ safe(() => localStorage.setItem(LS, JSON.stringify(this.localAll().filter(r => r.id !== id)))); return; }
-    const res = await fetch(`${SB.url}/rest/v1/rsvps?id=eq.${encodeURIComponent(id)}`, {method: 'DELETE', headers: {apikey: SB.anonKey, Authorization: 'Bearer ' + this.token()}});
+    const res = await this.rpc('rsvps_delete', {p_code: this.token(), p_id: id});
     if (!res.ok) throw new Error('Delete failed');
   }
 };
@@ -1041,8 +1041,8 @@ const Admin = {
   init(){
     document.body.classList.add('is-admin'); document.body.classList.remove('locked'); document.body.style.overflow = ''; bgm.pause();
     $('#adMode').textContent = cloud ? 'CONNECTED TO SUPABASE · ALL GUESTS' : 'DEMO MODE · THIS BROWSER ONLY';
-    $('#adEmailRow').style.display = cloud ? 'block' : 'none'; $('#adPassLbl').textContent = cloud ? 'PASSWORD' : 'ADMIN PASSCODE';
-    $('#adLoginHint').textContent = cloud ? 'Sign in with the admin account you created in Supabase.' : 'Enter the admin passcode.';
+    $('#adPassLbl').textContent = 'QUICK CODE';
+    $('#adLoginHint').textContent = 'Enter the quick code to see the guest replies.';
     if (cloud && Store.token()) this.show();
     $('#adBack').onclick = () => { history.replaceState(null, '', location.pathname.replace(/\/admin\/?$/, '/') + location.search.replace(/[?&]admin(=[^&]*)?/, '')); location.reload(); };
   },
@@ -1079,14 +1079,17 @@ const Admin = {
 $('#adForm').addEventListener('submit', async e => {
   e.preventDefault(); const err = $('#adErr'); err.textContent = '';
   try {
-    if (cloud){ await Store.login($('#adEmail').value.trim(), $('#adPass').value); }
-    else if ($('#adPass').value !== CONFIG.adminPass){ err.textContent = 'Wrong passcode.'; return; }
+    const code = $('#adPass').value.trim();
+    if (cloud){
+      try { Admin.rows = await Store.list(code); } catch(ex){ err.textContent = ex.message === 'auth' ? 'Wrong code.' : ex.message; return; }
+      safe(() => sessionStorage.setItem('adcode', code));
+    } else if (code !== CONFIG.adminPass){ err.textContent = 'Wrong code.'; return; }
     $('#adPass').value = ''; if (!cloud) safe(() => sessionStorage.setItem('adloc', '1')); Admin.show();
   } catch(ex){ err.textContent = ex.message; }
 });
 $('#adSearch').addEventListener('input', () => Admin.render()); $('#adFilter').addEventListener('change', () => Admin.render());
 $('#adRefresh').onclick = () => Admin.load();
-$('#adOut').onclick = () => { safe(() => { sessionStorage.removeItem('adtok'); sessionStorage.removeItem('adloc'); }); $('#adBoard').hidden = true; $('#adLogin').hidden = false; };
+$('#adOut').onclick = () => { safe(() => { sessionStorage.removeItem('adcode'); sessionStorage.removeItem('adloc'); }); $('#adBoard').hidden = true; $('#adLogin').hidden = false; };
 $('#adCopy').onclick = async () => { try { await navigator.clipboard.writeText(Admin.csv()); alert('CSV copied'); } catch(_) { prompt('Copy this CSV', Admin.csv()); } };
 $('#adCsv').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Admin.csv()], {type: 'text/csv'})); a.download = 'rsvps.csv'; document.body.appendChild(a); a.click(); a.remove(); };
 function route(){ if (isAdminRoute()) { Admin.init(); if (!cloud && safe(() => sessionStorage.getItem('adloc'))) Admin.show(); } else if (document.body.classList.contains('is-admin')) location.reload(); }
