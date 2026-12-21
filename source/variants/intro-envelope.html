@@ -1,0 +1,82 @@
+<!--
+ ROLLBACK FILE: ENVELOPE INTRO (v1, commit fb15119, git tag envelope-v1)
+ To restore: in source/index.src.html replace the block from "<!-- ===== ENVELOPE INTRO" up to (not including) <canvas id="fx"
+ with PART 1 below, and replace function openEnv(){...} in the script with PART 2. Then rebuild with source/build.py.
+ (Or simply: git checkout envelope-v1 -- source/index.src.html index.html)
+-->
+<!-- ===== PART 1: CSS + HTML ===== -->
+<!-- ================= ENVELOPE INTRO ================= -->
+<style>
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(circle at 50% 30%,#a3125f,#5e0a38 55%,#250316);transition:opacity .7s,transform .9s,visibility .7s}
+#intro::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 46%,rgba(236,209,153,.07) 0 6deg,transparent 6deg 18deg);animation:spin 90s linear infinite;pointer-events:none}
+#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 38%,rgba(20,0,12,.6));pointer-events:none}
+#intro.gone{opacity:0;transform:scale(1.18);visibility:hidden;pointer-events:none}
+.dust{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px 2px rgba(236,209,153,.8);animation:twinkle ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.4)}50%{opacity:1;transform:translateY(-24px) scale(1)}}
+.stage{position:relative;z-index:2;text-align:center;perspective:1400px;width:100%}
+.hello{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(38px,11vw,62px);color:var(--gold2);margin-bottom:26px;text-shadow:0 4px 20px rgba(0,0,0,.4);transition:opacity .3s}
+.env{position:relative;width:min(84vw,440px);aspect-ratio:3/2;margin:0 auto;cursor:pointer;transform-style:preserve-3d;transition:transform .3s ease-out;animation:bob 3.8s ease-in-out infinite}
+.env.open{animation:none}
+@keyframes bob{50%{translate:0 -10px}}
+.e-back{position:absolute;inset:0;border-radius:8px;background:var(--grain),linear-gradient(160deg,#fff4e6,#f3d9bd);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 2px #d9b45f,0 0 0 1px rgba(255,255,255,.5) inset,0 0 60px rgba(236,209,153,.25)}
+.e-back::after{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 3.6s ease-in-out infinite}
+@keyframes sheen{55%,100%{transform:translateX(120%)}}
+.e-liner{position:absolute;left:3%;right:3%;top:3%;height:52%;border-radius:4px;clip-path:polygon(0 0,100% 0,50% 100%);
+ background:repeating-radial-gradient(circle at 50% 0,#a80e62 0 5px,#8c0b52 5px 10px);opacity:0;transition:opacity .25s .2s;z-index:1}
+.env.open .e-liner{opacity:.95}
+.e-card{position:absolute;left:6%;right:6%;top:8%;height:84%;z-index:2;border-radius:6px;background:linear-gradient(#fffdfb,#fff1f6);border:1px solid #e9c987;display:grid;place-content:center;text-align:center;transition:transform .7s .3s cubic-bezier(.2,.8,.2,1),box-shadow .7s;box-shadow:0 0 0 rgba(0,0,0,0)}
+.e-card::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold2);border-radius:4px}
+.e-card small{font-family:var(--sc);letter-spacing:.3em;font-size:clamp(8px,2.3vw,12px);color:var(--gold);font-weight:600}
+.e-card b{font-family:'Great Vibes',var(--script);font-weight:400;font-size:clamp(30px,9vw,50px);color:#a80e62;line-height:1.15;display:block}
+.e-card i{font-style:normal;font-size:16px;color:var(--pink);display:block;line-height:1.4}
+.e-card .lu{font-size:15px}
+.env.open .e-card{transform:translateY(-62%)}
+.env.zoom .e-card{transform:translateY(-48%) scale(var(--zs,1.32));z-index:9;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(236,209,153,.6);transition:transform .55s cubic-bezier(.3,.8,.2,1),box-shadow .55s}
+.e-front{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:8px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);background:var(--grain),linear-gradient(135deg,#fde9d4,#f2d0ae)}
+.e-front::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#ecc9a3,#f8e2c8);clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.e-front::before{content:"";position:absolute;inset:0;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9953b' stroke-width='1.4' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 100L50 46L100 100'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 0L50 56L100 0'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+.e-flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:top;background:linear-gradient(#d9b45f,#c9953b);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s cubic-bezier(.5,0,.2,1),z-index 0s .3s;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.e-flap::after{content:"";position:absolute;inset:0;clip-path:polygon(1.4% 0,98.6% 0,50% 96%);background:var(--grain),linear-gradient(#fff0de,#f5d4b0)}
+.env.open .e-flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:56%;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:6;border:0;background:none;cursor:pointer;transition:opacity .3s .5s;filter:drop-shadow(0 6px 7px rgba(0,0,0,.45))}
+.seal .sh{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:1px;color:#6b0d3f;font-family:var(--sc);font-weight:700;font-size:15px;letter-spacing:.02em;
+ background:radial-gradient(circle at 35% 28%,#fbe7ae,#d9a94a 58%,#8a5f17);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),inset 0 0 0 7px rgba(110,70,10,.28);transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s}
+.seal .sh .lu{font-size:9px;color:#a80e62}
+.seal .sl{clip-path:polygon(0 0,52% 0,46% 22%,54% 45%,47% 68%,53% 100%,0 100%)}
+.seal .sr{clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,47% 68%,54% 45%,46% 22%)}
+.seal::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(236,209,153,.9);animation:ring 1.9s infinite;pointer-events:none}
+@keyframes ring{to{transform:scale(1.55);opacity:0}}
+.env.open .seal::after{display:none}
+.env.open .seal .sl{transform:translate(-46px,60px) rotate(-38deg);opacity:0}
+.env.open .seal .sr{transform:translate(46px,70px) rotate(34deg);opacity:0}
+.tap{margin-top:34px;font-family:var(--sans);font-size:10px;letter-spacing:.36em;color:var(--gold2);animation:pulse 1.8s infinite;transition:opacity .3s}
+@keyframes pulse{50%{opacity:.35}}
+.stage.go .tap,.stage.go .hello{opacity:0}
+@media(max-width:560px){.env{--zs:1.1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<div id="intro" role="dialog" aria-label="Open the invitation">
+  <div id="dust"></div>
+  <div class="stage" id="stage">
+    <p class="hello">You are invited</p>
+    <div class="env" id="env">
+      <div class="e-back"></div><div class="e-liner"></div>
+      <div class="e-card"><small>WITH LOVE &amp; BLESSINGS</small><b>Wedding Invitation</b><i><i data-ic="heart" class="fill"></i></i></div>
+      <div class="e-front"></div><div class="e-flap"></div>
+      <button class="seal" id="seal" aria-label="Break the seal and open the envelope"><span class="sh sl">AK<i data-ic="heart" class="fill"></i>HP</span><span class="sh sr">AK<i data-ic="heart" class="fill"></i>HP</span></button>
+    </div>
+    <p class="tap">TAP THE SEAL TO OPEN</p>
+  </div>
+</div>
+
+
+<!-- ===== PART 2: JS openEnv() ===== -->
+<script type="text/plain">
+function openEnv(){
+  if (opened) return; opened = true; env.style.transform = ''; stage.classList.add('go'); startMusic();
+  env.classList.add('open');
+  setTimeout(() => { env.classList.add('zoom'); burst(60); }, 650);
+  setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); document.body.classList.add('ready'); startReveals(); syncSnd(); burst(90); }, 1350);
+}
+</script>
