@@ -24,3 +24,8 @@ create policy "admin can read rsvps" on public.rsvps
 
 create policy "admin can delete rsvps" on public.rsvps
   for delete to authenticated using (true);
+
+
+-- NOTE: the live project uses an admin allow-list instead of "any signed-in user" (the project is shared with another app):
+--   table public.wedding_admins(email) + function public.is_wedding_admin(); only listed emails can read/delete RSVPs.
+--   The rsvps table also has a `side` column (groom/bride/both/food).
