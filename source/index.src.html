@@ -58,7 +58,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   <img data-k="wall" alt="Smiling together with heart stickers" src="{{IMG:wall}}">
   <img data-k="groom" alt="Groom" src="{{IMG:groom}}">
   <img data-k="bride" alt="Bride" src="{{IMG:bride}}">
-  <img data-k="shelf" alt="Cosy selfie with hearts" src="{{IMG:shelf}}">
   <img data-k="temple_street" alt="A quiet moment on the temple street" src="{{IMG:temple_street}}">
 </div>
 
@@ -1040,7 +1039,7 @@ function fxBind(el, tilt){
 $$('.fx').forEach(el => fxBind(el, el.id === 'pwSlot' || el.hasAttribute('data-tilt')));
 
 /* ---------- Moments of Love: coverflow carousel + showcase lightbox ---------- */
-const order = ['temple','tree','night','temple_street','plane','pink','gold','mall1','orange','stairs','wall','shelf'];
+const order = ['temple','tree','night','temple_street','plane','pink','gold','mall1','orange','stairs','wall'];
 const gallerySet = order.map(k => ({src: src(k), alt: bank[k].alt}));
 const cf = $('#cf'), dotsEl = $('#cfDots'), cfItems = [];
 let cfCur = 0, cfTimer = null, cfHold = null, cfMoved = false;
