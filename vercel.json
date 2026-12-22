@@ -1,11 +1,40 @@
 {
   "rewrites": [
-    { "source": "/admin", "destination": "/index.html" },
-    { "source": "/pink", "destination": "/pink/index.html" }
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pink",
+      "destination": "/pink/index.html"
+    }
   ],
   "redirects": [
-    { "source": "/pink/admin", "destination": "/admin", "permanent": false },
-    { "source": "/blue", "destination": "/", "permanent": false },
-    { "source": "/blue/admin", "destination": "/admin", "permanent": false }
+    {
+      "source": "/pink/admin",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/blue",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blue/admin",
+      "destination": "/admin",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(audio|video)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

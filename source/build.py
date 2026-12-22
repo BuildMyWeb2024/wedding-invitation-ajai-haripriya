@@ -10,7 +10,7 @@ def sub(m):
         return "data:image/jpeg;base64," + base64.b64encode(open(jp, "rb").read()).decode()
     return "data:image/webp;base64," + base64.b64encode(open(os.path.join(img_dir, k + ".webp"), "rb").read()).decode()
 html = re.sub(r"\{\{IMG:(\w+)\}\}", sub, html)
-html = html.replace("{{AUDIO}}", "data:audio/mpeg;base64," + base64.b64encode(open(audio, "rb").read()).decode())
+html = html.replace("{{AUDIO}}", "/audio/music.mp3")
 
 # Inline only the Lucide icons the page uses (data-ic="name" or ic('name'))
 listed = []
