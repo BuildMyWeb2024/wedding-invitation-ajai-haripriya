@@ -645,7 +645,7 @@ form.done .fields{display:none}form.done .thanks{display:block;animation:tick .8
         <textarea id="msg" rows="4" maxlength="1000" placeholder="Share a wish, a piece of advice for our life together, or a favourite memory of us. We will read every word and we are so excited to hear from you."></textarea>
         <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="err" id="err" role="alert"></p>
-        <button class="send" type="submit" id="sendBtn"><i data-ic="send"></i> SEND RSVP</button>
+        <button class="send" type="submit" id="sendBtn"><i data-ic="send"></i> CONFIRM YOUR WISHES</button>
         <p class="note">YOUR REPLY GOES STRAIGHT TO THE COUPLE</p>
       </div>
       <div class="thanks"><b>Thank you!</b><p id="thanksMsg">Your reply has been received. We can't wait to celebrate with you.</p>
@@ -1131,12 +1131,12 @@ const Store = {
       return {ok: true, where: 'cloud'};
     } catch(e){ this.localAdd({...rec, id: 'l' + Date.now(), created_at: new Date().toISOString(), unsent: true}); return {ok: false, where: 'local'}; }
   },
-  token: () => safe(() => sessionStorage.getItem('adcode'), null),
+  token: () => safe(() => { const raw = localStorage.getItem('adcode5'); if (!raw) return null; const o = JSON.parse(raw); if (!o || Date.now() > o.exp){ localStorage.removeItem('adcode5'); return null; } return o.c; }, null),
   rpc(fn, body){ return fetch(`${SB.url}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: SB.anonKey, Authorization: 'Bearer ' + SB.anonKey, 'Content-Type': 'application/json'}, body: JSON.stringify(body)}); },
   async list(code){
     if (!cloud) return this.localAll().slice().reverse();
     const res = await this.rpc('rsvps_list', {p_code: code || this.token()});
-    if (res.status === 400 || res.status === 401 || res.status === 403){ safe(() => sessionStorage.removeItem('adcode')); throw new Error('auth'); }
+    if (res.status === 400 || res.status === 401 || res.status === 403){ safe(() => localStorage.removeItem('adcode5')); throw new Error('auth'); }
     if (!res.ok) throw new Error('Could not load messages');
     return res.json();
   },
@@ -1234,7 +1234,7 @@ $('#adForm').addEventListener('submit', async e => {
     const code = $('#adPass').value.trim();
     if (cloud){
       try { Admin.rows = await Store.list(code); } catch(ex){ err.textContent = ex.message === 'auth' ? 'Wrong code.' : ex.message; return; }
-      safe(() => sessionStorage.setItem('adcode', code));
+      safe(() => localStorage.setItem('adcode5', JSON.stringify({c: code, exp: Date.now() + 5*24*3600*1000})));
     } else if (code !== CONFIG.adminPass){ err.textContent = 'Wrong code.'; return; }
     $('#adPass').value = ''; if (!cloud) safe(() => sessionStorage.setItem('adloc', '1')); Admin.show();
   } catch(ex){ err.textContent = ex.message; }
@@ -1277,7 +1277,7 @@ $('#lkName').addEventListener('input', lkUpdate);
 $('#lkCopy').onclick = async () => { lkUpdate(); const t = $('#lkOut').textContent; if (!t) return; try { await navigator.clipboard.writeText(t); alert('Link copied'); } catch(_) { prompt('Copy this link', t); } };
 $('#adSearch').addEventListener('input', () => Admin.render()); $('#adFilter').addEventListener('change', () => Admin.render());
 $('#adRefresh').onclick = () => Admin.load();
-$('#adOut').onclick = () => { safe(() => { sessionStorage.removeItem('adcode'); sessionStorage.removeItem('adloc'); }); $('#adBoard').hidden = true; $('#adLogin').hidden = false; };
+$('#adOut').onclick = () => { safe(() => { localStorage.removeItem('adcode5'); sessionStorage.removeItem('adloc'); }); $('#adBoard').hidden = true; $('#adLogin').hidden = false; };
 $('#adCopy').onclick = async () => { try { await navigator.clipboard.writeText(Admin.csv()); alert('CSV copied'); } catch(_) { prompt('Copy this CSV', Admin.csv()); } };
 $('#adCsv').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([Admin.csv()], {type: 'text/csv'})); a.download = 'rsvps.csv'; document.body.appendChild(a); a.click(); a.remove(); };
 /* ---------- Visit tracking (counts only: random id, optional guest name from ?g=, device type; no IP is stored) ---------- */
