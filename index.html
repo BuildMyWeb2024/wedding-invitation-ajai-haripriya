@@ -770,8 +770,7 @@ body.is-admin #site,body.is-admin #fx,body.is-admin #snd,body.is-admin #menuBtn,
           </div>
         </div>
         <div class="card vcard"><h3>Guest list</h3>
-          <div class="tools"><input type="search" id="gSearch" placeholder="Search by name"></div>
-          <div class="gfil"><select id="gFcat"><option value="">All categories</option><option value="all">All Three</option><option value="reception">Reception Only</option><option value="wedding">Wedding Only</option><option value="reception_wedding">Reception + Wedding</option><option value="breakfast_lunch">Breakfast + Lunch</option></select>
+          <div class="gfil"><input type="search" id="gSearch" placeholder="Search by name"><select id="gFcat"><option value="">All categories</option><option value="all">All Three</option><option value="reception">Reception Only</option><option value="wedding">Wedding Only</option><option value="reception_wedding">Reception + Wedding</option><option value="breakfast_lunch">Breakfast + Lunch</option></select>
             <select id="gFpos"><option value="">Any status</option><option value="confirmed">Confirmed</option><option value="expected">Expected</option><option value="uncertain">Uncertain</option></select>
             <select id="gFby"><option value="">Groom / Bride / Both</option><option value="groom">Groom</option><option value="bride">Bride</option><option value="both">Both</option></select></div>
           <p class="vnote" id="gSummary"></p>
@@ -811,6 +810,10 @@ body.is-admin #site,body.is-admin #fx,body.is-admin #snd,body.is-admin #menuBtn,
 .vrow small{color:var(--muted);font-size:12px;letter-spacing:.04em}
 @media(max-width:560px){.vstats{grid-template-columns:repeat(2,1fr)}}
 #tabGst .vstats{grid-template-columns:repeat(2,1fr)}
+#tabGst #gBy{grid-template-columns:repeat(3,1fr)}
+@media(min-width:640px){#tabGst #gStats{grid-template-columns:repeat(4,1fr)}
+ #gCat.chips{grid-template-columns:repeat(5,1fr)}#gCat .chip:first-child{grid-column:auto}
+ #tabGst .gfil{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 .grow2{display:grid;grid-template-columns:1fr 92px;gap:10px;margin-bottom:6px}
 .grow2 input,.gfil select,#gSearch{width:100%;border:1.5px solid #c3e7ff;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .glab{font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;color:var(--muted);margin:14px 0 8px}
