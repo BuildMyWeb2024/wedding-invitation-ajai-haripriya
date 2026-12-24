@@ -763,11 +763,6 @@ body.is-admin #site,body.is-admin #fx,body.is-admin #snd,body.is-admin #menuBtn,
             <p class="gerr" id="gErr" hidden></p>
             <div class="gbtns"><button class="abtn" id="gAdd" type="submit">+ ADD</button><button class="abtn ghost" id="gCancel" type="button" hidden>CANCEL EDIT</button></div>
           </form>
-          <div id="gQueueBox" hidden>
-            <p class="glab" style="margin-top:18px">READY TO SAVE (<span id="gQn">0</span> rows, <span id="gQp">0</span> people)</p>
-            <div class="rows" id="gQueue"></div>
-            <button class="abtn gsave" id="gSave" type="button">SAVE ALL</button>
-          </div>
         </div>
         <div class="card vcard"><h3>Guest list</h3>
           <div class="gfil"><input type="search" id="gSearch" placeholder="Search by name"><select id="gFcat"><option value="">All categories</option><option value="all">All Three</option><option value="reception">Reception Only</option><option value="wedding">Wedding Only</option><option value="reception_wedding">Reception + Wedding</option><option value="breakfast_lunch">Breakfast + Lunch</option></select>
@@ -1341,8 +1336,7 @@ $('#vFilter').addEventListener('change', () => Vis.rows()); $('#vRefresh').oncli
 const CATS = {all: ['All Three', 1, 1, 1], reception: ['Reception Only', 1, 0, 0], wedding: ['Wedding Only', 0, 0, 1], reception_wedding: ['Reception + Wedding', 1, 0, 1], breakfast_lunch: ['Breakfast + Lunch', 0, 1, 1]};   // [label, dinner, breakfast, lunch]
 const POS = {confirmed: 'Confirmed', expected: 'Expected', uncertain: 'Uncertain'}, BY = {groom: 'Groom', bride: 'Bride', both: 'Both'};
 const Guests = {
-  rows: [], queue: safe(() => JSON.parse(localStorage.getItem('gq') || '[]'), []), batch: safe(() => localStorage.getItem('gqb'), null), editing: null, saving: false,
-  persistQ(){ safe(() => { localStorage.setItem('gq', JSON.stringify(this.queue)); if (this.batch) localStorage.setItem('gqb', this.batch); else localStorage.removeItem('gqb'); }); },
+  rows: [], editing: null, saving: false,
   async call(fn, body){
     const res = await Store.rpc(fn, Object.assign({p_code: Store.token()}, body));
     if (res.status === 400 || res.status === 401 || res.status === 403){ const t = await res.text(); if (/bad_code|28000/.test(t) || res.status !== 400){ safe(() => localStorage.removeItem('adcode5')); $('#adLogin').hidden = false; $('#adBoard').hidden = true; $('#adErr').textContent = 'Session expired. Please sign in again.'; throw new Error('auth'); } throw new Error('Please check the entries and try again'); }
@@ -1351,9 +1345,9 @@ const Guests = {
   },
   async load(){
     const w = $('#gWarn'); w.hidden = true;
-    if (!cloud){ w.hidden = false; w.textContent = 'The guest tracker needs Supabase to be connected.'; this.renderQueue(); return; }
+    if (!cloud){ w.hidden = false; w.textContent = 'The guest tracker needs Supabase to be connected.'; return; }
     try { this.rows = await this.call('guests_list', {}); } catch(e){ if (e.message !== 'auth'){ w.hidden = false; w.textContent = e.message; } return; }
-    this.render(); this.renderQueue();
+    this.render();
   },
   meals(list){ const m = {d: 0, b: 0, l: 0, p: 0}; list.forEach(r => { const c = CATS[r.category]; if (!c) return; m.d += c[1]*r.count; m.b += c[2]*r.count; m.l += c[3]*r.count; m.p += r.count; }); return m; },
   render(){
@@ -1377,19 +1371,12 @@ const Guests = {
       x.onclick = async () => { if (!confirm(`Delete "${r.name}" (${r.count} people)? This cannot be undone.`)) return; try { await this.call('guests_delete', {p_id: r.id}); this.rows = this.rows.filter(z => z.id !== r.id); if (this.editing && this.editing.id === r.id) this.reset(); this.render(); } catch(err){ if (err.message !== 'auth') alert(err.message); } };
       a.append(e, x); d.append(l, c, a); box.appendChild(d); });
   },
-  renderQueue(){
-    $('#gQueueBox').hidden = !this.queue.length; $('#gQn').textContent = this.queue.length; $('#gQp').textContent = this.queue.reduce((s, r) => s + r.count, 0);
-    const box = $('#gQueue'); box.innerHTML = ''; this.queue.forEach((r, i) => { const d = document.createElement('div'); d.className = 'grw'; const l = document.createElement('div'); const b = document.createElement('b'); b.textContent = r.name; const sm = document.createElement('small'); sm.textContent = this.line(r); l.append(b, sm);
-      const c = document.createElement('span'); c.className = 'gcnt'; c.textContent = r.count; const a = document.createElement('div'); a.className = 'gact';
-      const e = document.createElement('button'); e.type = 'button'; e.textContent = 'EDIT'; e.onclick = () => this.edit(r, 'queue', i); const x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.textContent = 'REMOVE'; x.onclick = () => { this.queue.splice(i, 1); if (!this.queue.length) this.batch = null; this.persistQ(); this.renderQueue(); };
-      a.append(e, x); d.append(l, c, a); box.appendChild(d); });
-  },
   val(n){ const e = document.querySelector(`input[name=${n}]:checked`); return e ? e.value : ''; },
   reset(){ $('#gForm').reset(); this.editing = null; $('#gAdd').textContent = '+ ADD'; $('#gCancel').hidden = true; $('#gFormTitle').textContent = 'Add guests'; $('#gErr').hidden = true; },
   edit(r, from, idx){
     this.editing = {from, id: r.id, idx}; $('#gName').value = r.name; $('#gCount').value = r.count;
     [['gcat', r.category], ['gpos', r.possibility], ['gby', r.invited_by]].forEach(([n, v]) => { const e = document.querySelector(`input[name=${n}][value=${v}]`); if (e) e.checked = true; });
-    $('#gAdd').textContent = from === 'saved' ? 'UPDATE' : 'UPDATE ROW'; $('#gCancel').hidden = false; $('#gFormTitle').textContent = 'Edit guest'; $('#gForm').scrollIntoView({behavior: 'smooth', block: 'center'});
+    $('#gAdd').textContent = from === 'saved' ? 'UPDATE' : 'UPDATE'; $('#gCancel').hidden = false; $('#gFormTitle').textContent = 'Edit guest'; $('#gForm').scrollIntoView({behavior: 'smooth', block: 'center'});
   },
   async submit(e){
     e.preventDefault(); const err = $('#gErr'); err.hidden = true;
@@ -1398,18 +1385,15 @@ const Guests = {
     if (miss){ err.textContent = miss; err.hidden = false; return; }
     const ed = this.editing;
     if (ed && ed.from === 'saved'){ try { await this.call('guests_update', {p_id: ed.id, p_row: row}); Object.assign(this.rows.find(z => z.id === ed.id) || {}, row); this.reset(); this.render(); } catch(x){ if (x.message !== 'auth'){ err.textContent = x.message; err.hidden = false; } } return; }
-    if (ed && ed.from === 'queue') this.queue[ed.idx] = row; else { if (!this.queue.length) this.batch = (crypto.randomUUID ? crypto.randomUUID() : 'b' + Date.now() + Math.random().toString(36).slice(2)); this.queue.push(row); }
-    this.persistQ(); this.reset(); this.renderQueue(); $('#gName').focus();
-  },
-  async saveAll(){
-    if (this.saving || !this.queue.length) return; this.saving = true; const btn = $('#gSave'); btn.disabled = true; btn.textContent = 'SAVING...'; const err = $('#gErr'); err.hidden = true;
-    try { const n = await this.call('guests_save_all', {p_batch: this.batch, p_rows: this.queue}); const q = this.queue.length; this.queue = []; this.batch = null; this.persistQ();
-      await this.load(); err.hidden = false; err.style.color = '#2c7a3f'; err.textContent = n ? `Saved ${n} guest ${n === 1 ? 'entry' : 'entries'}.` : 'These entries were already saved.'; setTimeout(() => { err.hidden = true; err.style.color = ''; }, 4000); }
-    catch(x){ if (x.message !== 'auth'){ err.style.color = ''; err.textContent = x.message + '. Your entries are kept, tap SAVE ALL to retry.'; err.hidden = false; } }
-    this.saving = false; btn.disabled = false; btn.textContent = 'SAVE ALL';
+    if (this.saving) return; this.saving = true; const btn = $('#gAdd'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'SAVING...';
+    try { const batch = crypto.randomUUID ? crypto.randomUUID() : 'b' + Date.now() + Math.random().toString(36).slice(2);
+      await this.call('guests_save_all', {p_batch: batch, p_rows: [row]}); this.reset(); await this.load();
+      err.hidden = false; err.style.color = '#2c7a3f'; err.textContent = `Saved ${row.name} (${row.count}).`; setTimeout(() => { err.hidden = true; err.style.color = ''; }, 3000); $('#gName').focus(); }
+    catch(x){ if (x.message !== 'auth'){ err.style.color = ''; err.textContent = x.message; err.hidden = false; } btn.textContent = label; }
+    this.saving = false; btn.disabled = false;
   }
 };
-$('#gForm').addEventListener('submit', e => Guests.submit(e)); $('#gCancel').onclick = () => Guests.reset(); $('#gSave').onclick = () => Guests.saveAll();
+$('#gForm').addEventListener('submit', e => Guests.submit(e)); $('#gCancel').onclick = () => Guests.reset();
 ['#gSearch', '#gFcat', '#gFpos', '#gFby'].forEach(i => $(i).addEventListener('input', () => Guests.renderList()));
 const lkUpdate = () => { const n = $('#lkName').value.trim(); $('#lkOut').textContent = n ? location.origin + '/?g=' + encodeURIComponent(n) : ''; };
 $('#lkName').addEventListener('input', lkUpdate);
