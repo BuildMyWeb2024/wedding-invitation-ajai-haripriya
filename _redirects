@@ -1,4 +1,5 @@
 /admin       /index.html        200
+/admin/guest /index.html        200
 /pink        /pink/index.html   200
 /pink/admin  /admin             302
 /blue        /                  302

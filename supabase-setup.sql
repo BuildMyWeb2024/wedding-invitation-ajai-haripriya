@@ -38,3 +38,6 @@ create policy "admin can delete rsvps" on public.rsvps
 
 -- Visitor tracking (already applied): rsvps.vid/guest columns, tables wedding_visitors and wedding_visit_log,
 -- functions wedding_track(...) (anon) and wedding_analytics(p_code) (code protected).
+
+-- Guest and meal tracker (already applied): table wedding_guests, wedding_guest_batches,
+-- functions guests_list / guests_save_all / guests_update / guests_delete (all protected by the quick code).

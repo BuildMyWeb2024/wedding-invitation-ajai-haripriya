@@ -733,12 +733,50 @@ body.is-admin #site,body.is-admin #fx,body.is-admin #snd,body.is-admin #menuBtn,
     </div>
     <div id="adBoard" hidden>
       <div class="warn" id="adWarn" hidden></div>
-      <div class="atabs"><button type="button" class="on" data-tab="rep">REPLIES</button><button type="button" data-tab="vis">VISITORS</button></div>
+      <div class="atabs"><button type="button" class="on" data-tab="rep">REPLIES</button><button type="button" data-tab="vis">VISITORS</button><button type="button" data-tab="gst">GUESTS</button></div>
       <div id="tabRep">
       <div class="stats"><div class="stat"><b id="stAll">0</b><small>RESPONSES</small></div><div class="stat"><b id="stYes">0</b><small>ACCEPTED</small></div><div class="stat"><b id="stNo">0</b><small>DECLINED</small></div><div class="stat"><b id="stGuests">0</b><small>GUESTS COMING</small></div></div>
       <div class="tools"><input type="text" id="adSearch" placeholder="Search name or message"><select id="adFilter"><option value="all">All responses</option><option value="yes">Accepted</option><option value="no">Declined</option></select>
         <button class="abtn ghost" id="adRefresh" type="button">REFRESH</button><button class="abtn ghost" id="adCopy" type="button">COPY CSV</button><button class="abtn ghost" id="adCsv" type="button">DOWNLOAD CSV</button><button class="abtn" id="adOut" type="button">SIGN OUT</button></div>
       <div class="rows" id="adRows"></div>
+      </div>
+      <div id="tabGst" hidden>
+        <p class="warn" id="gWarn" hidden></p>
+        <div class="vstats" id="gStats"></div>
+        <div class="card vcard"><h3>Meal headcount by status</h3><div class="gwrap2"><table class="gtab" id="gStat"></table></div></div>
+        <div class="card vcard"><h3>Invited by</h3><div class="vstats" id="gBy"></div></div>
+        <div class="card vcard"><h3 id="gFormTitle">Add guests</h3>
+          <form id="gForm" autocomplete="off" novalidate>
+            <div class="grow2"><input type="text" id="gName" maxlength="120" placeholder="Name, e.g. Office Team"><input type="number" id="gCount" min="1" inputmode="numeric" placeholder="Count"></div>
+            <p class="glab">CATEGORY</p>
+            <div class="chips" id="gCat">
+              <label class="chip"><input type="radio" name="gcat" value="all"><span>All Three<small>Dinner + Breakfast + Lunch</small></span></label>
+              <label class="chip"><input type="radio" name="gcat" value="reception"><span>Reception Only<small>Dinner</small></span></label>
+              <label class="chip"><input type="radio" name="gcat" value="wedding"><span>Wedding Only<small>Lunch</small></span></label>
+              <label class="chip"><input type="radio" name="gcat" value="reception_wedding"><span>Reception + Wedding<small>Dinner + Lunch</small></span></label>
+              <label class="chip"><input type="radio" name="gcat" value="breakfast_lunch"><span>Breakfast + Lunch<small>Breakfast + Lunch</small></span></label>
+            </div>
+            <p class="glab">POSSIBILITY</p>
+            <div class="chips c3" id="gPos"><label class="chip"><input type="radio" name="gpos" value="confirmed"><span>Confirmed</span></label><label class="chip"><input type="radio" name="gpos" value="expected"><span>Expected</span></label><label class="chip"><input type="radio" name="gpos" value="uncertain"><span>Uncertain</span></label></div>
+            <p class="glab">INVITED BY</p>
+            <div class="chips c3" id="gBy2"><label class="chip"><input type="radio" name="gby" value="groom"><span>Groom</span></label><label class="chip"><input type="radio" name="gby" value="bride"><span>Bride</span></label><label class="chip"><input type="radio" name="gby" value="both"><span>Both</span></label></div>
+            <p class="gerr" id="gErr" hidden></p>
+            <div class="gbtns"><button class="abtn" id="gAdd" type="submit">+ ADD</button><button class="abtn ghost" id="gCancel" type="button" hidden>CANCEL EDIT</button></div>
+          </form>
+          <div id="gQueueBox" hidden>
+            <p class="glab" style="margin-top:18px">READY TO SAVE (<span id="gQn">0</span> rows, <span id="gQp">0</span> people)</p>
+            <div class="rows" id="gQueue"></div>
+            <button class="abtn gsave" id="gSave" type="button">SAVE ALL</button>
+          </div>
+        </div>
+        <div class="card vcard"><h3>Guest list</h3>
+          <div class="tools"><input type="search" id="gSearch" placeholder="Search by name"></div>
+          <div class="gfil"><select id="gFcat"><option value="">All categories</option><option value="all">All Three</option><option value="reception">Reception Only</option><option value="wedding">Wedding Only</option><option value="reception_wedding">Reception + Wedding</option><option value="breakfast_lunch">Breakfast + Lunch</option></select>
+            <select id="gFpos"><option value="">Any status</option><option value="confirmed">Confirmed</option><option value="expected">Expected</option><option value="uncertain">Uncertain</option></select>
+            <select id="gFby"><option value="">Groom / Bride / Both</option><option value="groom">Groom</option><option value="bride">Bride</option><option value="both">Both</option></select></div>
+          <p class="vnote" id="gSummary"></p>
+          <div class="rows" id="gRows"></div>
+        </div>
       </div>
       <div id="tabVis" hidden>
         <p class="warn" id="visWarn" hidden></p>
@@ -772,6 +810,27 @@ body.is-admin #site,body.is-admin #fx,body.is-admin #snd,body.is-admin #menuBtn,
 .vrow b{font-family:var(--serif);font-size:18px;color:var(--ink)}
 .vrow small{color:var(--muted);font-size:12px;letter-spacing:.04em}
 @media(max-width:560px){.vstats{grid-template-columns:repeat(2,1fr)}}
+#tabGst .vstats{grid-template-columns:repeat(2,1fr)}
+.grow2{display:grid;grid-template-columns:1fr 92px;gap:10px;margin-bottom:6px}
+.grow2 input,.gfil select,#gSearch{width:100%;border:1.5px solid #ffc3dc;border-radius:12px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.glab{font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;color:var(--muted);margin:14px 0 8px}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.chips.c3{grid-template-columns:repeat(3,1fr)}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:8px 10px;border:1.5px solid #ffc3dc;border-radius:12px;font-size:14px;color:var(--ink);background:#fff;cursor:pointer;text-align:center}
+.chip span small{font-size:10.5px;color:var(--muted);margin-top:2px}
+.chip input:checked+span{background:var(--pink);border-color:var(--pink);color:#fff}.chip input:checked+span small{color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--gold)}
+.chips:not(.c3) .chip:first-child{grid-column:1/-1}
+.gerr{color:#b3123f;font-size:13px;margin-top:10px}
+.gbtns{display:flex;gap:10px;margin-top:14px}.gbtns .abtn{flex:1}
+.gsave{width:100%;margin-top:12px;padding:15px}
+.gtab{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center}.gtab th{font-family:var(--sans);font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:500;padding:6px 4px}.gtab td{padding:9px 4px;border-top:1px solid #ffe1ee}.gtab td:first-child,.gtab th:first-child{text-align:left}.gtab tr.tot td{font-weight:700;color:var(--pink)}
+.gwrap2{overflow-x:auto}
+.gfil{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+.grw{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #ffe1ee}
+.grw b{font-family:var(--serif);font-size:17px;color:var(--ink)}.grw small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.grw .gact{display:flex;gap:6px;flex:none}.gact button{border:1px solid #ffc3dc;background:#fff;border-radius:9px;font-size:11px;letter-spacing:.08em;padding:8px 10px;color:var(--pink);cursor:pointer}.gact button.del{color:#b3123f}
+.gcnt{font-weight:700;color:var(--pink);font-size:15px;white-space:nowrap}
 </style>
 <!-- music button (small) -->
 <style>
@@ -1187,7 +1246,7 @@ form.addEventListener('submit', async e => {
 /* ============================================================
    ADMIN  (#admin  or  /admin  or  ?admin)
    ============================================================ */
-const isAdminRoute = () => location.hash.toLowerCase() === '#admin' || /\/admin\/?$/.test(location.pathname) || /[?&]admin(=|&|$)/.test(location.search);
+const isAdminRoute = () => location.hash.toLowerCase() === '#admin' || /\/admin(\/guest)?\/?$/.test(location.pathname) || /[?&]admin(=|&|$)/.test(location.search);
 const Admin = {
   rows: [],
   init(){
@@ -1196,12 +1255,12 @@ const Admin = {
     $('#adPassLbl').textContent = 'QUICK CODE';
     $('#adLoginHint').textContent = 'Enter the quick code to see the guest replies.';
     if (cloud && Store.token()) this.show();
-    $('#adBack').onclick = () => { history.replaceState(null, '', location.pathname.replace(/\/admin\/?$/, '/') + location.search.replace(/[?&]admin(=[^&]*)?/, '')); location.reload(); };
+    $('#adBack').onclick = () => { history.replaceState(null, '', location.pathname.replace(/\/admin(\/guest)?\/?$/, '/') + location.search.replace(/[?&]admin(=[^&]*)?/, '')); location.reload(); };
   },
   async show(){
     $('#adLogin').hidden = true; $('#adBoard').hidden = false;
     $('#adWarn').hidden = cloud; if (!cloud){ $('#adWarn').textContent = 'Demo mode: these are only the replies submitted in THIS browser. To collect replies from every guest, add your Supabase URL and anon key in CONFIG.supabase (see supabase-setup.sql).'; }
-    await this.load();
+    await this.load(); if (/\/admin\/guest\/?$/.test(location.pathname) && typeof showTab === 'function') showTab('gst');
   },
   async load(){
     try { this.rows = await Store.list(); } catch(e){ if (e.message === 'auth'){ $('#adLogin').hidden = false; $('#adBoard').hidden = true; $('#adErr').textContent = 'Session expired. Please sign in again.'; return; } $('#adRows').innerHTML = ''; const d = document.createElement('div'); d.className = 'empty'; d.textContent = e.message; $('#adRows').appendChild(d); return; }
@@ -1270,8 +1329,85 @@ const Vis = {
       const ex = document.createElement('small'); ex.textContent = `read ${x.max_scroll}%${x.music ? ' · music on' : ''}`; const rt = document.createElement('div'); rt.append(ex, document.createTextNode(' '), pill); r.append(l, rt); box.appendChild(r); });
   }
 };
-document.querySelectorAll('.atabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.atabs button').forEach(x => x.classList.toggle('on', x === b)); const vis = b.dataset.tab === 'vis'; $('#tabRep').hidden = vis; $('#tabVis').hidden = !vis; if (vis) Vis.load(); }));
+const showTab = t => { document.querySelectorAll('.atabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); $('#tabRep').hidden = t !== 'rep'; $('#tabVis').hidden = t !== 'vis'; $('#tabGst').hidden = t !== 'gst';
+  safe(() => history.replaceState(null, '', location.pathname.replace(/\/admin(\/guest)?\/?$/, t === 'gst' ? '/admin/guest' : '/admin') + location.search + location.hash)); if (t === 'vis') Vis.load(); if (t === 'gst') Guests.load(); };
+document.querySelectorAll('.atabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 $('#vFilter').addEventListener('change', () => Vis.rows()); $('#vRefresh').onclick = () => Vis.load();
+
+/* ---------- Guest & meal tracker (/admin/guest) ---------- */
+const CATS = {all: ['All Three', 1, 1, 1], reception: ['Reception Only', 1, 0, 0], wedding: ['Wedding Only', 0, 0, 1], reception_wedding: ['Reception + Wedding', 1, 0, 1], breakfast_lunch: ['Breakfast + Lunch', 0, 1, 1]};   // [label, dinner, breakfast, lunch]
+const POS = {confirmed: 'Confirmed', expected: 'Expected', uncertain: 'Uncertain'}, BY = {groom: 'Groom', bride: 'Bride', both: 'Both'};
+const Guests = {
+  rows: [], queue: safe(() => JSON.parse(localStorage.getItem('gq') || '[]'), []), batch: safe(() => localStorage.getItem('gqb'), null), editing: null, saving: false,
+  persistQ(){ safe(() => { localStorage.setItem('gq', JSON.stringify(this.queue)); if (this.batch) localStorage.setItem('gqb', this.batch); else localStorage.removeItem('gqb'); }); },
+  async call(fn, body){
+    const res = await Store.rpc(fn, Object.assign({p_code: Store.token()}, body));
+    if (res.status === 400 || res.status === 401 || res.status === 403){ const t = await res.text(); if (/bad_code|28000/.test(t) || res.status !== 400){ safe(() => localStorage.removeItem('adcode5')); $('#adLogin').hidden = false; $('#adBoard').hidden = true; $('#adErr').textContent = 'Session expired. Please sign in again.'; throw new Error('auth'); } throw new Error('Please check the entries and try again'); }
+    if (!res.ok) throw new Error('Could not reach the server. Please try again.');
+    const t = await res.text(); return t ? JSON.parse(t) : null;
+  },
+  async load(){
+    const w = $('#gWarn'); w.hidden = true;
+    if (!cloud){ w.hidden = false; w.textContent = 'The guest tracker needs Supabase to be connected.'; this.renderQueue(); return; }
+    try { this.rows = await this.call('guests_list', {}); } catch(e){ if (e.message !== 'auth'){ w.hidden = false; w.textContent = e.message; } return; }
+    this.render(); this.renderQueue();
+  },
+  meals(list){ const m = {d: 0, b: 0, l: 0, p: 0}; list.forEach(r => { const c = CATS[r.category]; if (!c) return; m.d += c[1]*r.count; m.b += c[2]*r.count; m.l += c[3]*r.count; m.p += r.count; }); return m; },
+  render(){
+    const all = this.rows, T = this.meals(all); const mk = (n, l) => `<div class="stat"><b>${n}</b><small>${l}</small></div>`;
+    $('#gStats').innerHTML = mk(T.p, 'TOTAL GUESTS') + mk(T.d, 'DINNER') + mk(T.b, 'BREAKFAST') + mk(T.l, 'LUNCH');
+    let h = '<tr><th></th><th>DINNER</th><th>BREAKFAST</th><th>LUNCH</th><th>PEOPLE</th></tr>';
+    Object.keys(POS).forEach(k => { const m = this.meals(all.filter(r => r.possibility === k)); h += `<tr><td>${POS[k]}</td><td>${m.d}</td><td>${m.b}</td><td>${m.l}</td><td>${m.p}</td></tr>`; });
+    h += `<tr class="tot"><td>Total</td><td>${T.d}</td><td>${T.b}</td><td>${T.l}</td><td>${T.p}</td></tr>`; $('#gStat').innerHTML = h;
+    $('#gBy').innerHTML = mk(this.meals(all.filter(r => r.invited_by === 'groom')).p, 'GROOM') + mk(this.meals(all.filter(r => r.invited_by === 'bride')).p, 'BRIDE') + mk(this.meals(all.filter(r => r.invited_by === 'both')).p, 'BOTH');
+    this.renderList();
+  },
+  filtered(){ const q = $('#gSearch').value.trim().toLowerCase(), c = $('#gFcat').value, p = $('#gFpos').value, b = $('#gFby').value; return this.rows.filter(r => (!q || r.name.toLowerCase().includes(q)) && (!c || r.category === c) && (!p || r.possibility === p) && (!b || r.invited_by === b)); },
+  line(r){ return `${CATS[r.category][0]} · ${POS[r.possibility]} · ${BY[r.invited_by]}`; },
+  renderList(){
+    const box = $('#gRows'); box.innerHTML = ''; const list = this.filtered();
+    $('#gSummary').textContent = `${list.length} records · ${list.reduce((s, r) => s + r.count, 0)} people`;
+    if (!list.length){ box.innerHTML = '<div class="empty">No guests yet.</div>'; return; }
+    list.forEach(r => { const d = document.createElement('div'); d.className = 'grw'; const l = document.createElement('div'); const b = document.createElement('b'); b.textContent = r.name; const sm = document.createElement('small'); sm.textContent = this.line(r); l.append(b, sm);
+      const c = document.createElement('span'); c.className = 'gcnt'; c.textContent = r.count; const a = document.createElement('div'); a.className = 'gact';
+      const e = document.createElement('button'); e.type = 'button'; e.textContent = 'EDIT'; e.onclick = () => this.edit(r, 'saved'); const x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.textContent = 'DELETE';
+      x.onclick = async () => { if (!confirm(`Delete "${r.name}" (${r.count} people)? This cannot be undone.`)) return; try { await this.call('guests_delete', {p_id: r.id}); this.rows = this.rows.filter(z => z.id !== r.id); if (this.editing && this.editing.id === r.id) this.reset(); this.render(); } catch(err){ if (err.message !== 'auth') alert(err.message); } };
+      a.append(e, x); d.append(l, c, a); box.appendChild(d); });
+  },
+  renderQueue(){
+    $('#gQueueBox').hidden = !this.queue.length; $('#gQn').textContent = this.queue.length; $('#gQp').textContent = this.queue.reduce((s, r) => s + r.count, 0);
+    const box = $('#gQueue'); box.innerHTML = ''; this.queue.forEach((r, i) => { const d = document.createElement('div'); d.className = 'grw'; const l = document.createElement('div'); const b = document.createElement('b'); b.textContent = r.name; const sm = document.createElement('small'); sm.textContent = this.line(r); l.append(b, sm);
+      const c = document.createElement('span'); c.className = 'gcnt'; c.textContent = r.count; const a = document.createElement('div'); a.className = 'gact';
+      const e = document.createElement('button'); e.type = 'button'; e.textContent = 'EDIT'; e.onclick = () => this.edit(r, 'queue', i); const x = document.createElement('button'); x.type = 'button'; x.className = 'del'; x.textContent = 'REMOVE'; x.onclick = () => { this.queue.splice(i, 1); if (!this.queue.length) this.batch = null; this.persistQ(); this.renderQueue(); };
+      a.append(e, x); d.append(l, c, a); box.appendChild(d); });
+  },
+  val(n){ const e = document.querySelector(`input[name=${n}]:checked`); return e ? e.value : ''; },
+  reset(){ $('#gForm').reset(); this.editing = null; $('#gAdd').textContent = '+ ADD'; $('#gCancel').hidden = true; $('#gFormTitle').textContent = 'Add guests'; $('#gErr').hidden = true; },
+  edit(r, from, idx){
+    this.editing = {from, id: r.id, idx}; $('#gName').value = r.name; $('#gCount').value = r.count;
+    [['gcat', r.category], ['gpos', r.possibility], ['gby', r.invited_by]].forEach(([n, v]) => { const e = document.querySelector(`input[name=${n}][value=${v}]`); if (e) e.checked = true; });
+    $('#gAdd').textContent = from === 'saved' ? 'UPDATE' : 'UPDATE ROW'; $('#gCancel').hidden = false; $('#gFormTitle').textContent = 'Edit guest'; $('#gForm').scrollIntoView({behavior: 'smooth', block: 'center'});
+  },
+  async submit(e){
+    e.preventDefault(); const err = $('#gErr'); err.hidden = true;
+    const row = {name: $('#gName').value.trim(), count: parseInt($('#gCount').value, 10), category: this.val('gcat'), possibility: this.val('gpos'), invited_by: this.val('gby')};
+    const miss = !row.name ? 'Enter a name' : !(row.count > 0) ? 'Enter a count of 1 or more' : !row.category ? 'Select a category' : !row.possibility ? 'Select Confirmed, Expected or Uncertain' : !row.invited_by ? 'Select Groom, Bride or Both' : '';
+    if (miss){ err.textContent = miss; err.hidden = false; return; }
+    const ed = this.editing;
+    if (ed && ed.from === 'saved'){ try { await this.call('guests_update', {p_id: ed.id, p_row: row}); Object.assign(this.rows.find(z => z.id === ed.id) || {}, row); this.reset(); this.render(); } catch(x){ if (x.message !== 'auth'){ err.textContent = x.message; err.hidden = false; } } return; }
+    if (ed && ed.from === 'queue') this.queue[ed.idx] = row; else { if (!this.queue.length) this.batch = (crypto.randomUUID ? crypto.randomUUID() : 'b' + Date.now() + Math.random().toString(36).slice(2)); this.queue.push(row); }
+    this.persistQ(); this.reset(); this.renderQueue(); $('#gName').focus();
+  },
+  async saveAll(){
+    if (this.saving || !this.queue.length) return; this.saving = true; const btn = $('#gSave'); btn.disabled = true; btn.textContent = 'SAVING...'; const err = $('#gErr'); err.hidden = true;
+    try { const n = await this.call('guests_save_all', {p_batch: this.batch, p_rows: this.queue}); const q = this.queue.length; this.queue = []; this.batch = null; this.persistQ();
+      await this.load(); err.hidden = false; err.style.color = '#2c7a3f'; err.textContent = n ? `Saved ${n} guest ${n === 1 ? 'entry' : 'entries'}.` : 'These entries were already saved.'; setTimeout(() => { err.hidden = true; err.style.color = ''; }, 4000); }
+    catch(x){ if (x.message !== 'auth'){ err.style.color = ''; err.textContent = x.message + '. Your entries are kept, tap SAVE ALL to retry.'; err.hidden = false; } }
+    this.saving = false; btn.disabled = false; btn.textContent = 'SAVE ALL';
+  }
+};
+$('#gForm').addEventListener('submit', e => Guests.submit(e)); $('#gCancel').onclick = () => Guests.reset(); $('#gSave').onclick = () => Guests.saveAll();
+['#gSearch', '#gFcat', '#gFpos', '#gFby'].forEach(i => $(i).addEventListener('input', () => Guests.renderList()));
 const lkUpdate = () => { const n = $('#lkName').value.trim(); $('#lkOut').textContent = n ? location.origin + '/?g=' + encodeURIComponent(n) : ''; };
 $('#lkName').addEventListener('input', lkUpdate);
 $('#lkCopy').onclick = async () => { lkUpdate(); const t = $('#lkOut').textContent; if (!t) return; try { await navigator.clipboard.writeText(t); alert('Link copied'); } catch(_) { prompt('Copy this link', t); } };

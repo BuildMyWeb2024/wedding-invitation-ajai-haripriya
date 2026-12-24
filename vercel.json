@@ -5,6 +5,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/admin/guest",
+      "destination": "/index.html"
+    },
+    {
       "source": "/pink",
       "destination": "/pink/index.html"
     }
